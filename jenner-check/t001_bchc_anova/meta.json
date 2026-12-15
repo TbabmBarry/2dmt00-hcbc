@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_bchc_anova",
+  "source_file": "bchc.sas",
+  "source_blob_sha": "0149d859436ddaaff5cb8a1e9dda7942d0d1ad99",
+  "source_commit": "7195f70d9ce41b597265bbec22cedf4be43a764e",
+  "notes": "Mixed-model ANOVA of BCHC diabetes mortality by race with random place effects. Only edit: the sas7bdat path is replaced by a small simulated stand-in (90 rows) created in autoexec.sas."
+}
