@@ -1,0 +1,733 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* stand-in for bchc_2dmt00.sas7bdat: 3 cities x 5 groups x 3 years x 2 simulated mortality rates */
+5          data work.bchc_mock;
+6          	length Place $30 Race_Ethnicity $10;
+7          	array pl{3} $30 _temporary_ ('Chicago, Il' 'Phoenix, AZ' 'Seattle, WA');
+8          	array rc{5} $10 _temporary_ ('All' 'Asian/PI' 'Black' 'Hispanic' 'White');
+9          	array re{5} _temporary_ (0 -0.5 0.4 -0.1 0.05);
+10         	call streaminit(2013);
+11         	do i = 1 to 3;
+12         		do j = 1 to 5;
+13         			do Year = 2013 to 2015;
+14         				do rep = 1 to 2;
+15         					Place = pl{i};
+16         					Race_Ethnicity = rc{j};
+17         					Mortality = round(exp(3 + re{j} + 0.15*i + 0.03*(Year-2013) + rand('normal',0,0.2)), 0.1);
+18         					output;
+19         				end;
+20         			end;
+21         		end;
+22         	end;
+23         	drop i j rep;
+24         run;
+
+NOTE: The data set WORK.BCHC_MOCK has 90 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+25
+26
+27         /* Load BCHC dataset */
+28         data bchc;
+29         	set work.bchc_mock;
+30         run;
+
+NOTE: There were 90 observations read from the data set WORK.BCHC_MOCK.
+NOTE: The data set WORK.BCHC has 90 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+31
+32         /* View basic infos of the dataset */
+33         proc contents data=bchc;
+34         run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+35
+36         /* Check if there are repeated observations */
+37         proc freq data=bchc;
+38         	table place*Race_Ethnicity;
+39         run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+40
+41         /* Create formats to convert Year, Place, and Race_Ethnicity into categorical numeric value */
+42         proc format;
+43         	invalue numPlace
+44         		'Chicago, Il' = 1
+45         		'Las Vegas (Clark County), NV' = 2
+46         		'Long Beach, CA' = 3
+47         		'New York City, NY' = 4
+48         		'Oakland (Alameda County), CA' = 5
+49         		'Phoenix, AZ' = 6
+50         		'San Diego County, CA' = 7
+51         		'San Francisco, CA' = 8
+52         		'San Jose, CA' = 9
+53         		'Seattle, WA' = 10
+54         		;
+55         run;
+NOTE: Informat NUMPLACE has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+56
+57         proc format;
+58         	invalue numYear
+59         		2013 = 1
+60         		2014 = 2
+61         		2015 = 3
+62         		2016 = 4
+63         		2017 = 5
+64         		2018 = 6
+65         		2019 = 7
+66         		;
+67         run;
+NOTE: Informat NUMYEAR has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+68
+69
+70         proc format;
+71         	invalue numRace
+72         		'All' = 0
+73         		'Asian/PI' = 1
+74         		'Black' = 2
+75         		'Hispanic' = 3
+76         		'White' = 4
+77         	;
+78         run;
+NOTE: Informat NUMRACE has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+79
+80         /* New dataset excluding Race_Ethnicity=All */
+81         data bchc_race;
+82         	set bchc;
+83             id_new = _n_;
+84         	*race=input(Race_Ethnicity,numRace.);
+85         	*pl=input(Place,numPlace.);
+86         	*yr=input(cats(Year),numYear.);
+87         	where Race_Ethnicity <> 'All';
+88             rename Race_Ethnicity = race;
+89         run;
+
+NOTE: There were 72 observations read from the data set WORK.BCHC.
+      WHERE Race_Ethnicity not = 'All';
+NOTE: The data set WORK.BCHC_RACE has 72 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+90
+91         /* Check potential interactions */
+92         /* race and place */
+93         ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+94         proc glm data=bchc_race;
+95            class race place;
+96            model mortality=race place race*place;
+97         run;
+98         ods graphics off;
+99
+100        /* race and year */
+101        ods graphics on;
+102        proc glm data=bchc_race;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: ODS Graphics is OFF.
+NOTE: ODS Graphics is ON (format=SVG).
+103           class race year;
+104           model mortality=race year race*year;
+105        run;
+106        ods graphics off;
+107
+108        /* place and year */
+109        ods graphics on;
+110        proc glm data=bchc_race;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: ODS Graphics is OFF.
+NOTE: ODS Graphics is ON (format=SVG).
+111           class year place;
+112           model mortality=year place year*place;
+113        run;
+114        ods graphics off;
+115
+116        /* Initial ANOVA model */
+117        proc mixed data=bchc_race method=type3 cl;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: ODS Graphics is OFF.
+118            class place race year;
+119            model mortality = race / solution outp=pred;
+120            random place year race*year place*race year*place year*place*race;
+121        run;
+NOTE: Convergence criteria met.
+NOTE: The data set WORK.PRED has 72 observations and 12 variables.
+NOTE: PROCEDURE MIXED used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.07 seconds
+      
+
+122
+123        /*
+124           We found that two-way interactions race*Year and Place*Year are not significant. Also,
+125           we do not have enough degrees of freedom. Therefore, the higher order interaction Place*race*Year
+126           should be removed.
+127        */
+128
+129        /* New ANOVA model */
+130        proc mixed data=bchc_race method=type3 cl;
+131            class place race;
+132            model mortality = race / solution outp=pred;
+133            random place place*race;
+134        run;
+NOTE: Convergence criteria met.
+NOTE: The data set WORK.PRED has 72 observations and 12 variables.
+NOTE: PROCEDURE MIXED used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+      
+
+135
+136        /* Check the normality of residuals */
+137        proc univariate data=pred normal;
+138            var resid;
+139            histogram resid;
+140            probplot resid /normal(mu=est sigma=est);
+141        run;
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.19 seconds
+      cpu time            0.17 seconds
+      
+
+142
+143        /*
+144            Since the current residuals do not obey a normal distribution,
+145            we consider a transformation of the dependent variable mortality.
+146        */
+147
+148        /* Find suitable transformation function using Box-Cox */
+149        data bchc_race_boxcox;
+150        	set bchc_race;
+151        	mminus2 = (-1/2) * (mortality ** -2 -1);
+152        	mminus1= (-1) * (mortality ** -1 -1);
+153        	mminus12= (-2) * (mortality ** -(0.5)-1);
+154        	m0= log(mortality);
+155        	m12= (2) * (mortality ** (1/2) -1);
+156        	m2= (0.5) * (mortality ** (2) -1);
+157        run;
+
+NOTE: There were 72 observations read from the data set WORK.BCHC_RACE.
+NOTE: The data set WORK.BCHC_RACE_BOXCOX has 72 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+158
+159        proc univariate data=bchc_race_boxcox normal;
+160        	histogram mminus2 /normal;
+161        	histogram mminus1 /normal;
+162        	histogram mminus12 /normal;
+163        	histogram m0 /normal;
+164        	histogram m12 /normal;
+165        	histogram m2 /normal;
+166        	histogram mortality /normal;
+167        run;
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.59 seconds
+      cpu time            0.59 seconds
+      
+
+168
+169        /*
+170            It seems log transformation is the most appropriate
+171        */
+172
+173        /* Apply Log-transformation. */
+174        /* New dataset excluding Race_Ethnicity=All */
+175        data bchc_race;
+176        	set bchc_race;
+177        	logm = log(mortality);
+178        run;
+
+NOTE: There were 72 observations read from the data set WORK.BCHC_RACE.
+NOTE: The data set WORK.BCHC_RACE has 72 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+179
+180        /* New ANOVA model after log transformation */
+181        proc mixed data=bchc_race method=type3 cl;
+182            class place race;
+183            model logm = race / solution outp=pred;
+184            random place place*race;
+185        run;
+NOTE: Convergence criteria met.
+NOTE: The data set WORK.PRED has 72 observations and 13 variables.
+NOTE: PROCEDURE MIXED used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+186
+187        /* Re-check if our residual follows a normal distribution */
+188        proc univariate data=pred normal;
+189            var resid;
+190            histogram resid;
+191            probplot resid /normal(mu=est sigma=est);
+192        run;
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.14 seconds
+      cpu time            0.14 seconds
+      
+
+193
+194        /*
+195            The current residual meets the premise of normality
+196        */
+197
+198        /* Residual homogeneity of variance test */
+199        proc glm data=pred;
+200            class race;
+201            model resid = race;
+202            means race /hovtest=Bartlett;
+203        run;
+204
+205        /*
+206            The null hypothesis that the variance of residual cross all groups equal is rejected.
+207            So we check if there is any outlier causing such a result.
+208        */
+209
+210        /* Tukey's test */
+211        proc univariate data=bchc_race cipctldf;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+212            var logm;
+213        run;
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+214
+215        data bchc_tukey;
+216            set bchc_race;
+217            p75 = 3.45947;
+218        	p25 = 2.67415;
+219        	iqr = p75 - p25;
+220        	lowert = p25 - 1.5 * iqr;
+221        	uppert = p75 + 1.5 * iqr;
+222        run;
+
+NOTE: There were 72 observations read from the data set WORK.BCHC_RACE.
+NOTE: The data set WORK.BCHC_TUKEY has 72 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+223        data bchc_tukey;
+224            set bchc_tukey;
+225            t = (logm > uppert or logm < lowert);
+226        run;
+
+NOTE: There were 72 observations read from the data set WORK.BCHC_TUKEY.
+NOTE: The data set WORK.BCHC_TUKEY has 72 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+227        proc sort data=bchc_tukey;
+228            by descending t;
+229        run;
+NOTE: There were 72 observations read from the data set WORK.BCHC_TUKEY.
+NOTE: The data set WORK.BCHC_TUKEY has 72 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+230
+231        proc sort data=bchc_tukey;
+232            by logm;
+233        run;
+NOTE: There were 72 observations read from the data set WORK.BCHC_TUKEY.
+NOTE: The data set WORK.BCHC_TUKEY has 72 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+234        proc print data=bchc_tukey;run;
+
+NOTE: There were 72 observations read from the data set WORK.BCHC_TUKEY.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+235
+236        /*
+237            However, we could not find any outlier using Tukey's test. Now I will adjust for
+238            unqual variances (heteroscedasticity). I decide drop the interaction effect.
+239        */
+240
+241        /* New ANOVA model without interaction effects */
+242        proc mixed data=bchc_race method=type3 cl;
+243            class race place year;
+244            model logm = race/ solution outp=pred;
+245            random place year;
+246        run;
+NOTE: Convergence criteria met.
+NOTE: The data set WORK.PRED has 72 observations and 13 variables.
+NOTE: PROCEDURE MIXED used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+      
+
+247
+248        /*
+249            It is noteworthy that the variable Year is not significant and the
+250            level of between group variability is not sufficient to warrant
+251            incorporating random effect in the model. So I decide to drop
+252            Year as a random effect.
+253        */
+254
+255        /* New New ANOVA model */
+256        proc mixed data=bchc_race method=type3 cl;
+257            class race place;
+258            model logm = race/ solution outp=pred;
+259            random place;
+260        run;
+NOTE: Convergence criteria met.
+NOTE: The data set WORK.PRED has 72 observations and 13 variables.
+NOTE: PROCEDURE MIXED used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+261
+262        /* Re-check if our residual follows a normal distribution */
+263        proc univariate data=pred normal;
+264            var resid;
+265            histogram resid;
+266            probplot resid /normal(mu=est sigma=est);
+267        run;
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.14 seconds
+      cpu time            0.14 seconds
+      
+
+268
+269        /* Residual homogeneity of variance test again */
+270        proc glm data=pred;
+271            class race;
+272            model resid = race;
+273            means race /hovtest=Bartlett;
+274        run;
+275
+276        /* Test if the residuals and random effect coefficients are independent and identically distributed */
+277        proc mixed data=bchc_race method=type3 cl;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+278            class race place;
+279            model logm = race/ solution outpm=rm outp=rc;
+280            random place;
+281        run;
+NOTE: Convergence criteria met.
+NOTE: The data set WORK.RC has 72 observations and 13 variables.
+NOTE: The data set WORK.RM has 72 observations and 13 variables.
+NOTE: PROCEDURE MIXED used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.06 seconds
+      
+
+282
+283        %MACRO RUNSCUC(data=,var=,alpha=);
+284        PROC IML;
+285        use &data;
+286        read all var {&var};
+287        close &data;
+288
+289        X=&var;
+290        n=nROW(X);
+291        MED=median(X);
+292
+293        XC=X;
+294        DO i=1 to n by 1;
+295        	IF (XC[i] >= MED) then XC[i]=1;
+296        	ELSE XC[i]=0;
+297        END;
+298
+299        n1C=sum(XC);
+300        n2C=n-n1C;
+301
+302        RC=1;
+303        DO i=2 to n by 1;
+304        	if(XC[i] ^= XC[i-1]) then RC=RC+1;
+305        END;
+306
+307        MUC=1+(2*n1C*n2C)/(n1C+n2C);
+308        VARC=2*n1C*n2C*(2*n1C*n2C-n1C-n2C)/((n1C+n2C-1)*(n1C+n2C)**2);
+309
+310        SC=(RC-MUC)/SQRT(VARC);
+311        TC=QUANTILE('NORMAL',&alpha/2);
+312        TCU=QUANTILE('NORMAL',1-&alpha/2);
+313        PC=(1-CDF('NORMAL',abs(SC)))*2;
+314
+315        XUC=REPEAT(0,n-1,1);
+316        TIES=0;
+317        DO i=1 to (n-1) by 1;
+318        	IF (X[i+1] > X[i]) then XUC[i]=1;
+319        	IF (X[i+1] < X[i]) then XUC[i]=0;
+320        	IF (X[i+1] = X[i]) then XUC[i]=XUC[i-1];
+321        	IF (X[i+1] = X[i]) then TIES=TIES+1;
+322        END;
+323
+324        RUC=1;
+325        DO i=2 to (n-1) by 1;
+326        	if(XUC[i] ^= XUC[i-1]) then RUC=RUC+1;
+327        END;
+328
+329        MUUC=(2*(n-TIES)-1)/3;
+330        VARUC=(16*(n-TIES)-29)/90;
+331
+332        SUC=(RUC-MUUC)/SQRT(VARUC);
+333        TUC=QUANTILE('NORMAL',&alpha/2);
+334        TUCU=QUANTILE('NORMAL',1-&alpha/2);
+335        PUC=(1-CDF('NORMAL',abs(SUC)))*2;
+336
+337        PRINT("Median based (conditional) runs test");
+338        PRINT(RC||MUC||sqrt(VARC)||PC||SC||TC||TCU||n);
+339        PRINT("(unconditional) runst test for serial randomness");
+340        PRINT(TIES);
+341        PRINT(RUC||MUUC||sqrt(VARUC)||PUC||SUC||TUC||TUCU||(n-TIES));
+342        quit;
+343        %MEND;
+344
+345        data rm;
+346            set rm;
+347            residm = resid;
+348            predm = pred;
+349            drop resid pred;
+350        run;
+
+NOTE: There were 72 observations read from the data set WORK.RM.
+NOTE: The data set WORK.RM has 72 observations and 13 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+351        data predmerge;
+352            merge rm rc;
+353            by id_new place;
+354        run;
+
+NOTE: There were 72 observations read from the data set WORK.RM.
+NOTE: There were 72 observations read from the data set WORK.RC.
+NOTE: The data set WORK.PREDMERGE has 72 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+355        data predmerge;
+356            set predmerge;
+357            eblup = pred-predm;
+358        run;
+
+NOTE: There were 72 observations read from the data set WORK.PREDMERGE.
+NOTE: The data set WORK.PREDMERGE has 72 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+359        proc sort data=predmerge;
+360            by eblup;
+361        run;
+NOTE: There were 72 observations read from the data set WORK.PREDMERGE.
+NOTE: The data set WORK.PREDMERGE has 72 observations and 16 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+362
+363        proc print data=predmerge;run;
+
+NOTE: There were 72 observations read from the data set WORK.PREDMERGE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+364
+365        proc sgplot data=predmerge;
+366            scatter X=eblup Y=residm;
+367        run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.09 seconds
+      
+
+368
+369        %RUNSCUC(data=predmerge,var=residm,alpha=0.05);
+
+NOTE: PROCEDURE IML used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+370
+371        proc sgplot data=predmerge;
+372            scatter x = eblup y = resid;
+373        run;
+NOTE: Listing image output written to ./ods_output/sgplot1.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.07 seconds
+      
+
+374
+375        %RUNSCUC(data=predmerge,var=resid,alpha=0.05);
+
+NOTE: PROCEDURE IML used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+376
+377        /*
+378            The above results tell us that the residual satified
+379            the homogeneity of variance and the residuals and random
+380            effect coefficients are independent and identically distributed.
+381            So far, all the prerequisites required by the ANOVA model
+382            have been satisfied. Based on the results of the existing
+383            ANOVA model, we obtain F-value: 144.66 and p-value < 0.0001.
+384            We should reject the null hypothesis that there is no difference
+385            among various race groups.
+386
+387            Our next job is to quantify the difference in expected diabetes
+388            disease mortality rate between the ethnicity groups studied as
+389            well as the uncertainty of the estimates.
+390        */
+391
+392        /* Apply Tukey's studentized range test */
+393        proc mixed data=bchc_race method=type3;
+394            class race place;
+395            model logm = race /solution;
+396            random place;
+397            lsmeans race /diff adjust=tukey cl;
+398        run;
+NOTE: Convergence criteria met.
+NOTE: PROCEDURE MIXED used (Total process time):
+      real time           0.41 seconds
+      cpu time            0.41 seconds
+      
+
+399
+400        /*
+401            Back-transform the estimates of the difference in means in the log scale
+402        */
+403
+404        /*
+405            quantify how much of the remaining variability can be explained by the
+406            difference between cities.
+407        */
+408
+409        /* Compute the intra-correlation coefficient (ICC) */
+410        proc iml;
+411        	sigG=0.06838;
+412        	sigE=0.05679;
+413        	icc=sigG/(sigG+sigE);
+414        	print(ICC);
+415        quit;
+
+NOTE: PROCEDURE IML used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+416
+417        /*
+418            This result tells us that there is quite moderate agreement between these cities.
+419        */
+420
+421        /*
+422            How much of the variability between cities has been explained by
+423            a (unknown) difference in ethnicity distribution among cities.
+424        */
+425
+426        /* Check potential interactions */
+427        /* race and place */
+428        ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+429        proc glm data=bchc_race;
+430           class place race;
+431           model logm=place race place*race;
+432           random place place*race;
+433        run;
+434        ods graphics off;
+435
+436
+437
+438
+439
+440
+441
+442
+443
+444
+445
+446
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: ODS Graphics is OFF.

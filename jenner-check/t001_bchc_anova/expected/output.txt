@@ -1,0 +1,2368 @@
+                                                   The Jenner System              11:08 Tuesday, December 15, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.BCHC              Observations          90
+                          Member Type          DATA                   Variables             4
+                          Engine               PARQUET                Indexes               0
+                          Created              12/15/2026 11:08:13    Observation Length    56
+                          Last Modified        12/15/2026 11:08:13    Deleted Observations  0
+                          Protection                                  Compressed            NO
+                          Data Set Type                               Sorted                NO
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                           Engine/Host Dependent Information
+
+Data Set Page Size  8192
+Max Obs per Page    145
+Filename            /tmp/work/r_5e590cf1a07649eb83bdcb543e4b732a/work/e8ce4042-18cb-45ce-b8ac-3f3734960549/bchc.parquet
+Release Created     1.5.141
+Host Created        LINUX
+Inode Number        11894146
+Access Permission   rw-r--r--
+File Size (bytes)   3832
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                           #    Variable          Type    Len
+
+                                           4    Mortality         Num       8
+                                           1    Place             Char     30
+                                           2    Race_Ethnicity    Char     10
+                                           3    Year              Num       8
+
+                                                   The Jenner System              11:08 Tuesday, December 15, 2026     2
+
+                                                   The FREQ Procedure
+
+                                            Table of Place by Race_Ethnicity
+
+                            Place       Race_Ethnicity
+
+                            Frequency  |
+                            Percent    |
+                            Row Pct    |
+                            Col Pct    |All     |Asian/PI|Black   |Hispanic|White   |  Total
+                            -----------+--------+--------+--------+--------+--------+
+                            Chicago, Il|      6 |      6 |      6 |      6 |      6 |     30
+                                       |   6.67 |   6.67 |   6.67 |   6.67 |   6.67 |  33.33
+                                       |  20.00 |  20.00 |  20.00 |  20.00 |  20.00 |
+                                       |  33.33 |  33.33 |  33.33 |  33.33 |  33.33 |
+                            -----------+--------+--------+--------+--------+--------+
+                            Phoenix, AZ|      6 |      6 |      6 |      6 |      6 |     30
+                                       |   6.67 |   6.67 |   6.67 |   6.67 |   6.67 |  33.33
+                                       |  20.00 |  20.00 |  20.00 |  20.00 |  20.00 |
+                                       |  33.33 |  33.33 |  33.33 |  33.33 |  33.33 |
+                            -----------+--------+--------+--------+--------+--------+
+                            Seattle, WA|      6 |      6 |      6 |      6 |      6 |     30
+                                       |   6.67 |   6.67 |   6.67 |   6.67 |   6.67 |  33.33
+                                       |  20.00 |  20.00 |  20.00 |  20.00 |  20.00 |
+                                       |  33.33 |  33.33 |  33.33 |  33.33 |  33.33 |
+                            -----------+--------+--------+--------+--------+--------+
+                            Total            18       18       18       18       18       90
+                                          20.00    20.00    20.00    20.00    20.00   100.00
+
+                                                   The Jenner System              11:08 Tuesday, December 15, 2026     3
+
+                                                   The GLM Procedure
+                                                Class Level Information                
+
+                                Class       Levels  Values                             
+                                --------  --------  -----------------------------------
+                                race             4  Asian/PI Black Hispanic White      
+                                Place            3  Chicago, Il Phoenix, AZ Seattle, WA
+
+                                         Number of Observations Read        72
+                                         Number of Observations Used        72
+
+                                                   The Jenner System              11:08 Tuesday, December 15, 2026     4
+
+                                                   The GLM Procedure
+                                             Dependent Variable: Mortality                     
+
+                                                        Sum of                                 
+                        Source                 DF      Squares  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                  11   9047.24819    822.47711     17.76    <.0001
+                        Error                  60   2778.29833     46.30497                    
+                        Corrected Total        71  11825.54653                                 
+
+                                     R-Square  Coeff Var  Root MSE  Mortality Mean
+                                     --------  ---------  --------  --------------
+                                     0.765060   22.39743  6.804776        30.38194
+
+                           Source            DF    Type I SS  Mean Square   F Value    Pr > F
+                           ----------  --------  -----------  -----------  --------  --------
+                           race               3  6524.354861  2174.784954     46.97    <.0001
+                           Place              2  2008.746944  1004.373472     21.69    <.0001
+                           race*Place         6   514.146389    85.691065      1.85    0.1044
+
+                           Source            DF  Type III SS  Mean Square   F Value    Pr > F
+                           ----------  --------  -----------  -----------  --------  --------
+                           race               3  6524.354861  2174.784954     46.97    <.0001
+                           Place              2  2008.746944  1004.373472     21.69    <.0001
+                           race*Place         6   514.146389    85.691065      1.85    0.1044
+
+                                                   The Jenner System              11:08 Tuesday, December 15, 2026     5
+
+                                                   The GLM Procedure
+                                                Class Level Information             
+
+                                   Class       Levels  Values                       
+                                   --------  --------  -----------------------------
+                                   race             4  Asian/PI Black Hispanic White
+                                   Year             3  2013 2014 2015               
+
+                                         Number of Observations Read        72
+                                         Number of Observations Used        72
+
+                                                   The Jenner System              11:08 Tuesday, December 15, 2026     6
+
+                                                   The GLM Procedure
+                                             Dependent Variable: Mortality                     
+
+                                                        Sum of                                 
+                        Source                 DF      Squares  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                  11   6739.91819    612.71984      7.23    <.0001
+                        Error                  60   5085.62833     84.76047                    
+                        Corrected Total        71  11825.54653                                 
+
+                                     R-Square  Coeff Var  Root MSE  Mortality Mean
+                                     --------  ---------  --------  --------------
+                                     0.569946   30.30269  9.206545        30.38194
+
+                           Source           DF    Type I SS  Mean Square   F Value    Pr > F
+                           ---------  --------  -----------  -----------  --------  --------
+                           race              3  6524.354861  2174.784954     25.66    <.0001
+                           Year              2    44.586944    22.293472      0.26    0.7696
+                           race*Year         6   170.976389    28.496065      0.34    0.9151
+
+                           Source           DF  Type III SS  Mean Square   F Value    Pr > F
+                           ---------  --------  -----------  -----------  --------  --------
+                           race              3  6524.354861  2174.784954     25.66    <.0001
+                           Year              2    44.586944    22.293472      0.26    0.7696
+                           race*Year         6   170.976389    28.496065      0.34    0.9151
+
+                                                   The Jenner System              11:08 Tuesday, December 15, 2026     7
+
+                                                   The GLM Procedure
+                                                Class Level Information                
+
+                                Class       Levels  Values                             
+                                --------  --------  -----------------------------------
+                                Year             3  2013 2014 2015                     
+                                Place            3  Chicago, Il Phoenix, AZ Seattle, WA
+
+                                         Number of Observations Read        72
+                                         Number of Observations Used        72
+
+                                                   The Jenner System              11:08 Tuesday, December 15, 2026     8
+
+                                                   The GLM Procedure
+                                             Dependent Variable: Mortality                     
+
+                                                        Sum of                                 
+                        Source                 DF      Squares  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   8   2081.09778    260.13722      1.68    0.1204
+                        Error                  63   9744.44875    154.67379                    
+                        Corrected Total        71  11825.54653                                 
+
+                                     R-Square  Coeff Var  Root MSE  Mortality Mean
+                                     --------  ---------  --------  --------------
+                                     0.175983   40.93481  12.43679        30.38194
+
+                           Source            DF    Type I SS  Mean Square   F Value    Pr > F
+                           ----------  --------  -----------  -----------  --------  --------
+                           Year               2    44.586944    22.293472      0.14    0.8661
+                           Place              2  2008.746944  1004.373472      6.49    0.0027
+                           Year*Place         4    27.763889     6.940972      0.04    0.9961
+
+                           Source            DF  Type III SS  Mean Square   F Value    Pr > F
+                           ----------  --------  -----------  -----------  --------  --------
+                           Year               2    44.586944    22.293472      0.14    0.8661
+                           Place              2  2008.746944  1004.373472      6.49    0.0027
+                           Year*Place         4    27.763889     6.940972      0.04    0.9961
+
+                                                   The Jenner System              11:08 Tuesday, December 15, 2026     9
+
+                                                  The Mixed Procedure
+                                                   Model Information               
+
+                                     Data Set                        WORK.BCHC_RACE
+                                     Dependent Variable                   Mortality
+                                     Covariance Structure       Variance Components
+                                     Estimation Method                       Type 3
+                                     Residual Variance Method               Profile
+                                     Fixed Effects SE Method            Model-Based
+                                     Degrees of Freedom Method          Containment
+
+                                                Class Level Information                
+
+                                Class       Levels  Values                             
+                                --------  --------  -----------------------------------
+                                Place            3  Chicago, Il Phoenix, AZ Seattle, WA
+                                race             4  Asian/PI Black Hispanic White      
+                                Year             3  2013 2014 2015                     
+
+                                                      Dimensions           
+
+                                            Covariance Parameters         7
+                                            Columns in X                  5
+                                            Columns in Z                 75
+                                            Subjects                      1
+                                            Max Obs per Subject          72
+
+                                                Number of Observations          
+
+                                       Number of Observations Read            72
+                                       Number of Observations Used            72
+                                       Number of Observations Not Used         0
+
+                                               Convergence criteria met.
+
+
+                                                                                                         Type 3 Analysis of Variance                                                                                                          
+
+Source                 DF  Sum of Squares  Mean Square  Expected Mean Square                                                                            Error Term                                                Error DF   F Value    Pr > F
+---------------  --------  --------------  -----------  ----------------------------------------------------------------------------------------------  --------------------------------------------------------  --------  --------  --------
+race                    3     6524.354861  2174.784954  Var(Residual) + 6 Var(race*Year) + 6 Var(race*Place) + 2 Var(race*Place*Year) + Q(race)         MS(race*Year) + MS(race*Place) + -1 MS(race*Place*Year)     4.1716     27.80    0.0033
+Place                   2     2008.746944  1004.373472  Var(Residual) + 24 Var(Place) + 6 Var(race*Place) + 8 Var(Place*Year) + 2 Var(race*Place*Year)  MS(race*Place) + MS(Place*Year) + -1 MS(race*Place*Year)    2.3903     17.72    0.0369
+Year                    2       44.586944    22.293472  Var(Residual) + 24 Var(Year) + 6 Var(race*Year) + 8 Var(Place*Year) + 2 Var(race*Place*Year)    MS(race*Year) + MS(Place*Year) + -1 MS(race*Place*Year)     0.0011    -42.59    1.0000
+race*Year               6      170.976389    28.496065  Var(Residual) + 6 Var(race*Year) + 2 Var(race*Place*Year)                                       MS(race*Place*Year)                                             12      0.79    0.5931
+race*Place              6      514.146389    85.691065  Var(Residual) + 6 Var(race*Place) + 2 Var(race*Place*Year)                                      MS(race*Place*Year)                                             12      2.38    0.0945
+Place*Year              4       27.763889     6.940972  Var(Residual) + 8 Var(Place*Year) + 2 Var(race*Place*Year)                                      MS(race*Place*Year)                                             12      0.19    0.9374
+race*Place*Year        12      431.526111    35.960509  Var(Residual) + 2 Var(race*Place*Year)                                                          MS(Residual)                                                    36      0.62    0.8148
+Residual               36     2103.445000    58.429028  Var(Residual)                                                                                                                                                                         
+
+                                            Covariance Parameter Estimates                     
+
+                        Cov Parm         Estimate     Alpha     Lower                     Upper
+                        ---------------  --------  --------  --------  ------------------------
+                        Place             39.4876    0.0500    9.4161                   4620.03
+                        Year               0.9507    0.0500   0.08740  155938298875149610385408
+                        race*Year         -1.2441    0.0500         .                         .
+                        Place*race         8.2884    0.0500    1.6434                   8932.82
+                        Place*Year        -3.6274    0.0500         .                         .
+                        Place*race*Year  -11.2343    0.0500         .                         .
+                        Residual          58.4290    0.0500   38.0582                    101.03
+
+                                                     Fit Statistics          
+
+                                           -2 Res Log Likelihood        477.3
+                                           AIC (Smaller is Better)      491.3
+                                           AICC (Smaller is Better)     493.1
+                                           BIC (Smaller is Better)      485.0
+
+                                              Solution for Fixed Effects                         
+
+                      Effect     race      Estimate  Standard Error        DF   t Value  Pr > |t|
+                      ---------  --------  --------  --------------  --------  --------  --------
+                      Intercept             32.3444          4.4146         2      7.33    0.0181
+                      race       Asian/PI  -14.4778          3.4667         6     -4.18    0.0058
+                      race       Black      11.8667          3.4667         6      3.42    0.0141
+                      race       Hispanic   -5.2389          3.4667         6     -1.51    0.1815
+                      race       White            0               .         .         .         .
+
+                                             Type 3 Tests of Fixed Effects          
+
+                                    Effect      Num DF    Den DF   F Value    Pr > F
+                                    --------  --------  --------  --------  --------
+                                    race             3         6     20.11    0.0016
+                                                   The Jenner System              11:08 Tuesday, December 15, 2026    10
+
+                                                  The Mixed Procedure
+                                                   Model Information               
+
+                                     Data Set                        WORK.BCHC_RACE
+                                     Dependent Variable                   Mortality
+                                     Covariance Structure       Variance Components
+                                     Estimation Method                       Type 3
+                                     Residual Variance Method               Profile
+                                     Fixed Effects SE Method            Model-Based
+                                     Degrees of Freedom Method          Containment
+
+                                                Class Level Information                
+
+                                Class       Levels  Values                             
+                                --------  --------  -----------------------------------
+                                Place            3  Chicago, Il Phoenix, AZ Seattle, WA
+                                race             4  Asian/PI Black Hispanic White      
+
+                                                      Dimensions           
+
+                                            Covariance Parameters         3
+                                            Columns in X                  5
+                                            Columns in Z                 15
+                                            Subjects                      1
+                                            Max Obs per Subject          72
+
+                                                Number of Observations          
+
+                                       Number of Observations Read            72
+                                       Number of Observations Used            72
+                                       Number of Observations Not Used         0
+
+                                               Convergence criteria met.
+
+
+                                                           Type 3 Analysis of Variance                                                            
+
+Source            DF  Sum of Squares  Mean Square  Expected Mean Square                               Error Term      Error DF   F Value    Pr > F
+----------  --------  --------------  -----------  -------------------------------------------------  --------------  --------  --------  --------
+race               3     6524.354861  2174.784954  Var(Residual) + 6 Var(race*Place) + Q(race)        MS(race*Place)         6     25.38    0.0008
+Place              2     2008.746944  1004.373472  Var(Residual) + 24 Var(Place) + 6 Var(race*Place)  MS(race*Place)         6     11.72    0.0085
+race*Place         6      514.146389    85.691065  Var(Residual) + 6 Var(race*Place)                  MS(Residual)          60      1.85    0.1044
+Residual          60     2778.298333    46.304972  Var(Residual)                                                                                  
+
+                                             Covariance Parameter Estimates          
+
+                                   Cov Parm    Estimate     Alpha     Lower     Upper
+                                   ----------  --------  --------  --------  --------
+                                   Place        38.2784    0.0500    9.5920   2837.39
+                                   Place*race    6.5643    0.0500    1.4362   1930.21
+                                   Residual     46.3050    0.0500   33.3539   68.6309
+
+                                                     Fit Statistics          
+
+                                           -2 Res Log Likelihood        475.2
+                                           AIC (Smaller is Better)      481.2
+                                           AICC (Smaller is Better)     481.6
+                                           BIC (Smaller is Better)      478.5
+
+                                              Solution for Fixed Effects                         
+
+                      Effect     race      Estimate  Standard Error        DF   t Value  Pr > |t|
+                      ---------  --------  --------  --------------  --------  --------  --------
+                      Intercept             32.3444          4.1857         2      7.73    0.0163
+                      race       Asian/PI  -14.4778          3.0856         6     -4.69    0.0034
+                      race       Black      11.8667          3.0856         6      3.85    0.0085
+                      race       Hispanic   -5.2389          3.0856         6     -1.70    0.1405
+                      race       White            0               .         .         .         .
+
+                                             Type 3 Tests of Fixed Effects          
+
+                                    Effect      Num DF    Den DF   F Value    Pr > F
+                                    --------  --------  --------  --------  --------
+                                    race             3         6     25.38    0.0008
+                                                   The Jenner System              11:08 Tuesday, December 15, 2026    11
+
+                                                The UNIVARIATE Procedure
+                                                    Variable:  Resid
+
+                                                        Moments
+
+                            N                          72    Sum Weights                 72
+                            Mean               -4.836E-15    Sum Observations    -3.482E-13
+                            Std Deviation        6.426945    Variance             41.305622
+                            Skewness           0.55166876    Kurtosis            1.10864243
+                            Uncorrected SS     2932.69916    Corrected SS        2932.69916
+                            Coeff Variation    -1.3291E17    Std Error Mean      0.75742273
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     -0.00000     Std Deviation            6.42695
+                                 Median    0.05000     Variance                41.30562
+                                 Mode     -6.00904     Range                   35.04679
+                                                       Interquartile Range      6.28875
+
+                         Note: The mode displayed is the smallest of 3 modes with a count of 2.
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  -638E-17    Pr > |t|    1.0000
+                                    Sign           M         1    Pr >= |M|   0.9063
+                                    Signed Rank    S       -60    Pr >= |S|   0.7389
+
+
+                                                  Tests for Normality
+ 
+                              Test                  --Statistic---    ------p Value------
+
+                              Shapiro-Wilk          W     0.966543    Pr < W       0.0523
+                              Kolmogorov-Smirnov    D     0.113905    Pr > D       0.0209
+                              Cramer-von Mises      W-Sq  0.141196    Pr > W-Sq    0.0316
+                              Anderson-Darling      A-Sq  0.854797    Pr > A-Sq    0.0268
+
+
+                                                Quantiles (Definition 5)
+ 
+                                               Level             Quantile
+
+                                               100% Max        20.1506594
+                                               99%             20.1506594
+                                               95%             13.7038733
+                                               90%              7.8250516
+                                               75% Q3           3.1719018
+                                               50% Median       0.0500008
+                                               25% Q1          -3.1168473
+                                               10%             -8.1749484
+                                               5%             -10.0090443
+                                               1%             -14.8961267
+                                               0% Min         -14.8961267
+
+
+                                                  Extreme Observations
+ 
+                                      -------Lowest------        -----Highest-----
+ 
+                                           Value      Obs           Value      Obs
+
+                                       -14.89613       68         12.9251       10
+                                       -12.27495       11         13.7039       71
+                                       -10.97495        8         13.8039       67
+                                       -10.00904       33         15.1007       13
+                                        -8.99613       69         20.1507       56
+
+                                                   The Jenner System              11:08 Tuesday, December 15, 2026    12
+
+                                                The UNIVARIATE Procedure
+                                                    Variable:  Year
+
+                                                        Moments
+
+                            N                          72    Sum Weights                 72
+                            Mean                     2014    Sum Observations        145008
+                            Std Deviation      0.82222645    Variance            0.67605634
+                            Skewness                    0    Kurtosis            -1.5214286
+                            Uncorrected SS      292046160    Corrected SS                48
+                            Coeff Variation    0.04082554    Std Error Mean      0.09690032
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     2014.000     Std Deviation            0.82223
+                                 Median   2014.000     Variance                 0.67606
+                                 Mode     2013.000     Range                    2.00000
+                                                       Interquartile Range      2.00000
+
+                        Note: The mode displayed is the smallest of 3 modes with a count of 24.
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  20784.25    Pr > |t|    <.0001
+                                    Sign           M        36    Pr >= |M|   <.0001
+                                    Signed Rank    S      1314    Pr >= |S|   <.0001
+
+
+                                                  Tests for Normality
+ 
+                              Test                  --Statistic---    ------p Value------
+
+                              Shapiro-Wilk          W     0.793052    Pr < W       <.0001
+                              Kolmogorov-Smirnov    D     0.221381    Pr > D      <0.0100
+                              Cramer-von Mises      W-Sq  0.810362    Pr > W-Sq   <0.0050
+                              Anderson-Darling      A-Sq  5.804359    Pr > A-Sq   <0.0050
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max          2015
+                                                 99%               2015
+                                                 95%               2015
+                                                 90%               2015
+                                                 75% Q3            2015
+                                                 50% Median        2014
+                                                 25% Q1            2013
+                                                 10%               2013
+                                                 5%                2013
+                                                 1%                2013
+                                                 0% Min            2013
+
+
+                                                  Extreme Observations
+ 
+                                          ----Lowest----        ----Highest---
+ 
+                                          Value      Obs        Value      Obs
+
+                                           2013       68         2015       60
+                                           2013       67         2015       65
+                                           2013       62         2015       66
+                                           2013       61         2015       71
+                                           2013       56         2015       72
+
+
+                                                   The Jenner System              11:08 Tuesday, December 15, 2026    13
+
+                                                The UNIVARIATE Procedure
+                                                  Variable:  Mortality
+
+                                                        Moments
+
+                            N                          72    Sum Weights                 72
+                            Mean               30.3819444    Sum Observations        2187.5
+                            Std Deviation      12.9056962    Variance            166.556993
+                            Skewness           0.99510576    Kurtosis            0.80676383
+                            Uncorrected SS       78286.05    Corrected SS        11825.5465
+                            Coeff Variation    42.4781771    Std Error Mean      1.52095088
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     30.38194     Std Deviation           12.90570
+                                 Median   27.40000     Variance               166.55699
+                                 Mode     20.70000     Range                   62.30000
+                                                       Interquartile Range     14.35000
+
+                         Note: The mode displayed is the smallest of 8 modes with a count of 2.
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  19.97563    Pr > |t|    <.0001
+                                    Sign           M        36    Pr >= |M|   <.0001
+                                    Signed Rank    S      1314    Pr >= |S|   <.0001
+
+
+                                                  Tests for Normality
+ 
+                              Test                  --Statistic---    ------p Value------
+
+                              Shapiro-Wilk          W     0.924529    Pr < W       0.0003
+                              Kolmogorov-Smirnov    D     0.132149    Pr > D      <0.0100
+                              Cramer-von Mises      W-Sq  0.308948    Pr > W-Sq   <0.0050
+                              Anderson-Darling      A-Sq  1.750491    Pr > A-Sq   <0.0050
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max         73.60
+                                                 99%              73.60
+                                                 95%              54.00
+                                                 90%              52.70
+                                                 75% Q3           35.95
+                                                 50% Median       27.40
+                                                 25% Q1           21.60
+                                                 10%              15.40
+                                                 5%               14.00
+                                                 1%               11.30
+                                                 0% Min           11.30
+
+
+                                                  Extreme Observations
+ 
+                                          ----Lowest----        ----Highest---
+ 
+                                          Value      Obs        Value      Obs
+
+                                           11.3        2         53.9       71
+                                           11.4        3         54.0       67
+                                           13.9        5         55.1       60
+                                           14.0       25         58.2       55
+                                           14.2        4         73.6       56
+
+
+
+
+      Fitted Normal Distribution for Mortality
+
+      Parameters for Normal Distribution
+
+Parameter   Symbol    Estimate
+---------   ------    --------
+Mean        Mu        30.38194
+Std Dev     Sigma      12.9057
+
+      Goodness-of-Fit Tests for Normal Distribution
+
+Test                         Statistic   p Value             
+------------------  ----    ----------   -----------   ------
+Kolmogorov-Smirnov  D       0.13214865   Pr > D        <0.010
+Cramer-von Mises    W-Sq     0.3089485   Pr > W-Sq     <0.005
+Anderson-Darling    A-Sq    1.75049108   Pr > A-Sq     <0.005
+
+      Quantiles for Normal Distribution
+
+            ------Quantile------  
+ Percent     Observed    Estimated
+     1.0     11.30000      0.35881
+     5.0     14.00000      9.15396
+    10.0     15.40000     13.84263
+    25.0     21.60000     21.67718
+    50.0     27.40000     30.38194
+    75.0     35.95000     39.08670
+    90.0     52.70000     46.92126
+    95.0     54.00000     51.60993
+    99.0     73.60000     60.40508
+
+
+                                                   The Jenner System              11:08 Tuesday, December 15, 2026    14
+
+                                                The UNIVARIATE Procedure
+                                                   Variable:  id_new
+
+                                                        Moments
+
+                            N                          72    Sum Weights                 72
+                            Mean                     36.5    Sum Observations          2628
+                            Std Deviation      20.9284495    Variance                   438
+                            Skewness                    0    Kurtosis                  -1.2
+                            Uncorrected SS         127020    Corrected SS             31098
+                            Coeff Variation    57.3382179    Std Error Mean      2.46644143
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     36.50000     Std Deviation           20.92845
+                                 Median   36.50000     Variance               438.00000
+                                 Mode       .          Range                   71.00000
+                                                       Interquartile Range     36.00000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  14.79865    Pr > |t|    <.0001
+                                    Sign           M        36    Pr >= |M|   <.0001
+                                    Signed Rank    S      1314    Pr >= |S|   <.0001
+
+
+                                                  Tests for Normality
+ 
+                              Test                  --Statistic---    ------p Value------
+
+                              Shapiro-Wilk          W     0.954980    Pr < W       0.0116
+                              Kolmogorov-Smirnov    D     0.062547    Pr > D      >0.1500
+                              Cramer-von Mises      W-Sq  0.105049    Pr > W-Sq    0.0960
+                              Anderson-Darling      A-Sq  0.775005    Pr > A-Sq    0.0435
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max          72.0
+                                                 99%               72.0
+                                                 95%               69.0
+                                                 90%               65.0
+                                                 75% Q3            54.5
+                                                 50% Median        36.5
+                                                 25% Q1            18.5
+                                                 10%                8.0
+                                                 5%                 4.0
+                                                 1%                 1.0
+                                                 0% Min             1.0
+
+
+                                                  Extreme Observations
+ 
+                                          ----Lowest----        ----Highest---
+ 
+                                          Value      Obs        Value      Obs
+
+                                              1        1           68       68
+                                              2        2           69       69
+                                              3        3           70       70
+                                              4        4           71       71
+                                              5        5           72       72
+
+
+                                                   The Jenner System              11:08 Tuesday, December 15, 2026    15
+
+                                                The UNIVARIATE Procedure
+                                                   Variable:  mminus2
+
+                                                        Moments
+
+                            N                          72    Sum Weights                 72
+                            Mean               0.49910606    Sum Observations    35.9356362
+                            Std Deviation      0.00079847    Variance             6.3756E-7
+                            Skewness           -1.9757839    Kurtosis            4.28520404
+                            Uncorrected SS      17.935739    Corrected SS        0.00004527
+                            Coeff Variation    0.15998074    Std Error Mean       0.0000941
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     0.499106     Std Deviation            0.00080
+                                 Median   0.499334     Variance               6.3756E-7
+                                 Mode     0.498833     Range                    0.00382
+                                                       Interquartile Range      0.00068
+
+                         Note: The mode displayed is the smallest of 8 modes with a count of 2.
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  5303.939    Pr > |t|    <.0001
+                                    Sign           M        36    Pr >= |M|   <.0001
+                                    Signed Rank    S      1314    Pr >= |S|   <.0001
+
+
+                                                  Tests for Normality
+ 
+                              Test                  --Statistic---    ------p Value------
+
+                              Shapiro-Wilk          W     0.785048    Pr < W       <.0001
+                              Kolmogorov-Smirnov    D     0.208707    Pr > D      <0.0100
+                              Cramer-von Mises      W-Sq  0.846970    Pr > W-Sq   <0.0050
+                              Anderson-Darling      A-Sq  4.718239    Pr > A-Sq   <0.0050
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                Level          Quantile
+
+                                                100% Max       0.499908
+                                                99%            0.499908
+                                                95%            0.499829
+                                                90%            0.499820
+                                                75% Q3         0.499613
+                                                50% Median     0.499334
+                                                25% Q1         0.498928
+                                                10%            0.497892
+                                                5%             0.497449
+                                                1%             0.496084
+                                                0% Min         0.496084
+
+
+                                                  Extreme Observations
+ 
+                                      ------Lowest------        ------Highest-----
+ 
+                                          Value      Obs            Value      Obs
+
+                                       0.496084        2         0.499828       71
+                                       0.496153        3         0.499829       67
+                                       0.497412        5         0.499835       60
+                                       0.497449       25         0.499852       55
+                                       0.497520        4         0.499908       56
+
+
+
+
+      Fitted Normal Distribution for mminus2
+
+      Parameters for Normal Distribution
+
+Parameter   Symbol    Estimate
+---------   ------    --------
+Mean        Mu        0.499106
+Std Dev     Sigma     0.000798
+
+      Goodness-of-Fit Tests for Normal Distribution
+
+Test                         Statistic   p Value             
+------------------  ----    ----------   -----------   ------
+Kolmogorov-Smirnov  D       0.20870699   Pr > D        <0.010
+Cramer-von Mises    W-Sq    0.84697012   Pr > W-Sq     <0.005
+Anderson-Darling    A-Sq    4.71823923   Pr > A-Sq     <0.005
+
+      Quantiles for Normal Distribution
+
+            ------Quantile------  
+ Percent     Observed    Estimated
+     1.0      0.49608      0.49725
+     5.0      0.49745      0.49779
+    10.0      0.49789      0.49808
+    25.0      0.49893      0.49857
+    50.0      0.49933      0.49911
+    75.0      0.49961      0.49964
+    90.0      0.49982      0.50013
+    95.0      0.49983      0.50042
+    99.0      0.49991      0.50096
+
+
+                                                   The Jenner System              11:08 Tuesday, December 15, 2026    16
+
+                                                The UNIVARIATE Procedure
+                                                   Variable:  mminus1
+
+                                                        Moments
+
+                            N                          72    Sum Weights                 72
+                            Mean               0.96102513    Sum Observations    69.1938091
+                            Std Deviation      0.01651146    Variance            0.00027263
+                            Skewness           -1.0114547    Kurtosis            0.92296484
+                            Uncorrected SS     66.5163458    Corrected SS        0.01935661
+                            Coeff Variation     1.7181092    Std Error Mean      0.00194589
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     0.961025     Std Deviation            0.01651
+                                 Median   0.963502     Variance               0.0002726
+                                 Mode     0.951691     Range                    0.07491
+                                                       Interquartile Range      0.01848
+
+                         Note: The mode displayed is the smallest of 8 modes with a count of 2.
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  493.8732    Pr > |t|    <.0001
+                                    Sign           M        36    Pr >= |M|   <.0001
+                                    Signed Rank    S      1314    Pr >= |S|   <.0001
+
+
+                                                  Tests for Normality
+ 
+                              Test                  --Statistic---    ------p Value------
+
+                              Shapiro-Wilk          W     0.925748    Pr < W       0.0004
+                              Kolmogorov-Smirnov    D     0.129694    Pr > D      <0.0100
+                              Cramer-von Mises      W-Sq  0.238634    Pr > W-Sq   <0.0050
+                              Anderson-Darling      A-Sq  1.485110    Pr > A-Sq   <0.0050
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                Level          Quantile
+
+                                                100% Max       0.986413
+                                                99%            0.986413
+                                                95%            0.981481
+                                                90%            0.981025
+                                                75% Q3         0.972177
+                                                50% Median     0.963502
+                                                25% Q1         0.953700
+                                                10%            0.935065
+                                                5%             0.928571
+                                                1%             0.911504
+                                                0% Min         0.911504
+
+
+                                                  Extreme Observations
+ 
+                                      ------Lowest------        ------Highest-----
+ 
+                                          Value      Obs            Value      Obs
+
+                                       0.911504        2         0.981447       71
+                                       0.912281        3         0.981481       67
+                                       0.928058        5         0.981851       60
+                                       0.928571       25         0.982818       55
+                                       0.929577        4         0.986413       56
+
+
+
+
+      Fitted Normal Distribution for mminus1
+
+      Parameters for Normal Distribution
+
+Parameter   Symbol    Estimate
+---------   ------    --------
+Mean        Mu        0.961025
+Std Dev     Sigma     0.016511
+
+      Goodness-of-Fit Tests for Normal Distribution
+
+Test                         Statistic   p Value             
+------------------  ----    ----------   -----------   ------
+Kolmogorov-Smirnov  D       0.12969352   Pr > D        <0.010
+Cramer-von Mises    W-Sq    0.23863382   Pr > W-Sq     <0.005
+Anderson-Darling    A-Sq    1.48511034   Pr > A-Sq     <0.005
+
+      Quantiles for Normal Distribution
+
+            ------Quantile------  
+ Percent     Observed    Estimated
+     1.0      0.91150      0.92261
+     5.0      0.92857      0.93387
+    10.0      0.93506      0.93986
+    25.0      0.95370      0.94989
+    50.0      0.96350      0.96103
+    75.0      0.97218      0.97216
+    90.0      0.98102      0.98219
+    95.0      0.98148      0.98818
+    99.0      0.98641      0.99944
+
+
+                                                   The Jenner System              11:08 Tuesday, December 15, 2026    17
+
+                                                The UNIVARIATE Procedure
+                                                  Variable:  mminus12
+
+                                                        Moments
+
+                            N                          72    Sum Weights                 72
+                            Mean               1.61336206    Sum Observations    116.162068
+                            Std Deviation      0.08062808    Variance            0.00650089
+                            Skewness           -0.5007025    Kurtosis             0.0071505
+                            Uncorrected SS     187.873037    Corrected SS        0.46156296
+                            Coeff Variation    4.99751907    Std Error Mean      0.00950211
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     1.613362     Std Deviation            0.08063
+                                 Median   1.617912     Variance                 0.00650
+                                 Mode     1.560413     Range                    0.36184
+                                                       Interquartile Range      0.09675
+
+                         Note: The mode displayed is the smallest of 8 modes with a count of 2.
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  169.7899    Pr > |t|    <.0001
+                                    Sign           M        36    Pr >= |M|   <.0001
+                                    Signed Rank    S      1314    Pr >= |S|   <.0001
+
+
+                                                  Tests for Normality
+ 
+                              Test                  --Statistic---    ------p Value------
+
+                              Shapiro-Wilk          W     0.970017    Pr < W       0.0831
+                              Kolmogorov-Smirnov    D     0.088784    Pr > D      >0.1500
+                              Cramer-von Mises      W-Sq  0.085868    Pr > W-Sq    0.1767
+                              Anderson-Darling      A-Sq  0.588806    Pr > A-Sq    0.1256
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max       1.76687
+                                                 99%            1.76687
+                                                 95%            1.72783
+                                                 90%            1.72450
+                                                 75% Q3         1.66641
+                                                 50% Median     1.61791
+                                                 25% Q1         1.56965
+                                                 10%            1.49035
+                                                 5%             1.46548
+                                                 1%             1.40504
+                                                 0% Min         1.40504
+
+
+                                                  Extreme Observations
+ 
+                                       ------Lowest-----        -----Highest-----
+ 
+                                          Value      Obs           Value      Obs
+
+                                        1.40504        2         1.72758       71
+                                        1.40765        3         1.72783       67
+                                        1.46356        5         1.73056       60
+                                        1.46548       25         1.73784       55
+                                        1.46926        4         1.76687       56
+
+
+
+
+      Fitted Normal Distribution for mminus12
+
+      Parameters for Normal Distribution
+
+Parameter   Symbol    Estimate
+---------   ------    --------
+Mean        Mu        1.613362
+Std Dev     Sigma     0.080628
+
+      Goodness-of-Fit Tests for Normal Distribution
+
+Test                         Statistic   p Value             
+------------------  ----    ----------   -----------   ------
+Kolmogorov-Smirnov  D       0.08878442   Pr > D        >0.150
+Cramer-von Mises    W-Sq    0.08586812   Pr > W-Sq      0.177
+Anderson-Darling    A-Sq    0.58880572   Pr > A-Sq      0.126
+
+      Quantiles for Normal Distribution
+
+            ------Quantile------  
+ Percent     Observed    Estimated
+     1.0      1.40504      1.42579
+     5.0      1.46548      1.48074
+    10.0      1.49035      1.51003
+    25.0      1.56965      1.55898
+    50.0      1.61791      1.61336
+    75.0      1.66641      1.66774
+    90.0      1.72450      1.71669
+    95.0      1.72783      1.74598
+    99.0      1.76687      1.80093
+
+
+                                                   The Jenner System              11:08 Tuesday, December 15, 2026    18
+
+                                                The UNIVARIATE Procedure
+                                                     Variable:  m0
+
+                                                        Moments
+
+                            N                          72    Sum Weights                 72
+                            Mean               3.32922428    Sum Observations    239.704148
+                            Std Deviation      0.41514719    Variance            0.17234719
+                            Skewness           0.01182128    Kurtosis            -0.3316124
+                            Uncorrected SS      810.26552    Corrected SS        12.2366502
+                            Coeff Variation    12.4697873    Std Error Mean      0.04892556
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     3.329224     Std Deviation            0.41515
+                                 Median   3.310516     Variance                 0.17235
+                                 Mode     3.030134     Range                    1.87384
+                                                       Interquartile Range      0.50936
+
+                         Note: The mode displayed is the smallest of 8 modes with a count of 2.
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  68.04672    Pr > |t|    <.0001
+                                    Sign           M        36    Pr >= |M|   <.0001
+                                    Signed Rank    S      1314    Pr >= |S|   <.0001
+
+
+                                                  Tests for Normality
+ 
+                              Test                  --Statistic---    ------p Value------
+
+                              Shapiro-Wilk          W     0.984999    Pr < W       0.5493
+                              Kolmogorov-Smirnov    D     0.054322    Pr > D      >0.1500
+                              Cramer-von Mises      W-Sq  0.050593    Pr > W-Sq   >0.2500
+                              Anderson-Darling      A-Sq  0.344149    Pr > A-Sq   >0.2500
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max       4.29865
+                                                 99%            4.29865
+                                                 95%            3.98898
+                                                 90%            3.96462
+                                                 75% Q3         3.58201
+                                                 50% Median     3.31052
+                                                 25% Q1         3.07265
+                                                 10%            2.73437
+                                                 5%             2.63906
+                                                 1%             2.42480
+                                                 0% Min         2.42480
+
+
+                                                  Extreme Observations
+ 
+                                       ------Lowest-----        -----Highest-----
+ 
+                                          Value      Obs           Value      Obs
+
+                                        2.42480        2         3.98713       71
+                                        2.43361        3         3.98898       67
+                                        2.63189        5         4.00915       60
+                                        2.63906       25         4.06389       55
+                                        2.65324        4         4.29865       56
+
+
+
+
+      Fitted Normal Distribution for m0
+
+      Parameters for Normal Distribution
+
+Parameter   Symbol    Estimate
+---------   ------    --------
+Mean        Mu        3.329224
+Std Dev     Sigma     0.415147
+
+      Goodness-of-Fit Tests for Normal Distribution
+
+Test                         Statistic   p Value             
+------------------  ----    ----------   -----------   ------
+Kolmogorov-Smirnov  D       0.05432237   Pr > D        >0.150
+Cramer-von Mises    W-Sq    0.05059294   Pr > W-Sq     >0.250
+Anderson-Darling    A-Sq    0.34414859   Pr > A-Sq     >0.250
+
+      Quantiles for Normal Distribution
+
+            ------Quantile------  
+ Percent     Observed    Estimated
+     1.0      2.42480      2.36345
+     5.0      2.63906      2.64637
+    10.0      2.73437      2.79719
+    25.0      3.07265      3.04921
+    50.0      3.31052      3.32922
+    75.0      3.58201      3.60924
+    90.0      3.96462      3.86126
+    95.0      3.98898      4.01208
+    99.0      4.29865      4.29500
+
+
+                                                   The Jenner System              11:08 Tuesday, December 15, 2026    19
+
+                                                The UNIVARIATE Procedure
+                                                     Variable:  m12
+
+                                                        Moments
+
+                            N                          72    Sum Weights                 72
+                            Mean               8.79400008    Sum Observations    633.168006
+                            Std Deviation      2.25566106    Variance            5.08800682
+                            Skewness           0.51167816    Kurtosis            -0.0746284
+                            Uncorrected SS     5929.32798    Corrected SS        361.248485
+                            Coeff Variation    25.6500005    Std Error Mean      0.26583221
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     8.794000     Std Deviation            2.25566
+                                 Median   8.468932     Variance                 5.08801
+                                 Mode     7.099451     Range                   10.43499
+                                                       Interquartile Range      2.69625
+
+                         Note: The mode displayed is the smallest of 8 modes with a count of 2.
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  33.08102    Pr > |t|    <.0001
+                                    Sign           M        36    Pr >= |M|   <.0001
+                                    Signed Rank    S      1314    Pr >= |S|   <.0001
+
+
+                                                  Tests for Normality
+ 
+                              Test                  --Statistic---    ------p Value------
+
+                              Shapiro-Wilk          W     0.968340    Pr < W       0.0664
+                              Kolmogorov-Smirnov    D     0.091581    Pr > D       0.1382
+                              Cramer-von Mises      W-Sq  0.128987    Pr > W-Sq    0.0456
+                              Anderson-Darling      A-Sq  0.760442    Pr > A-Sq    0.0466
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                Level          Quantile
+
+                                                100% Max       15.15809
+                                                99%            15.15809
+                                                95%            12.69694
+                                                90%            12.51895
+                                                75% Q3          9.99131
+                                                50% Median      8.46893
+                                                25% Q1          7.29506
+                                                10%             5.84857
+                                                5%              5.48331
+                                                1%              4.72309
+                                                0% Min          4.72309
+
+
+                                                  Extreme Observations
+ 
+                                       ------Lowest-----        -----Highest-----
+ 
+                                          Value      Obs           Value      Obs
+
+                                        4.72309        2         12.6833       71
+                                        4.75278        3         12.6969       67
+                                        5.45654        5         12.8459       60
+                                        5.48331       25         13.2578       55
+                                        5.53658        4         15.1581       56
+
+
+
+
+      Fitted Normal Distribution for m12
+
+      Parameters for Normal Distribution
+
+Parameter   Symbol    Estimate
+---------   ------    --------
+Mean        Mu           8.794
+Std Dev     Sigma     2.255661
+
+      Goodness-of-Fit Tests for Normal Distribution
+
+Test                         Statistic   p Value             
+------------------  ----    ----------   -----------   ------
+Kolmogorov-Smirnov  D       0.09158141   Pr > D         0.138
+Cramer-von Mises    W-Sq    0.12898687   Pr > W-Sq      0.046
+Anderson-Darling    A-Sq    0.76044187   Pr > A-Sq      0.047
+
+      Quantiles for Normal Distribution
+
+            ------Quantile------  
+ Percent     Observed    Estimated
+     1.0      4.72309      3.54655
+     5.0      5.48331      5.08377
+    10.0      5.84857      5.90325
+    25.0      7.29506      7.27258
+    50.0      8.46893      8.79400
+    75.0      9.99131     10.31542
+    90.0     12.51895     11.68475
+    95.0     12.69694     12.50423
+    99.0     15.15809     14.04145
+
+
+                                                   The Jenner System              11:08 Tuesday, December 15, 2026    20
+
+                                                The UNIVARIATE Procedure
+                                                     Variable:  m2
+
+                                                        Moments
+
+                            N                          72    Sum Weights                 72
+                            Mean               543.153125    Sum Observations     39107.025
+                            Std Deviation      484.955913    Variance            235182.237
+                            Skewness           1.96965034    Kurtosis            4.83973915
+                            Uncorrected SS     37939041.7    Corrected SS        16697938.8
+                            Coeff Variation    89.2853029    Std Error Mean      57.1526024
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     543.1531     Std Deviation          484.95591
+                                 Median   374.9000     Variance                  235182
+                                 Mode     213.7450     Range                       2645
+                                                       Interquartile Range    413.05250
+
+                         Note: The mode displayed is the smallest of 8 modes with a count of 2.
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  9.503559    Pr > |t|    <.0001
+                                    Sign           M        36    Pr >= |M|   <.0001
+                                    Signed Rank    S      1314    Pr >= |S|   <.0001
+
+
+                                                  Tests for Normality
+ 
+                              Test                  --Statistic---    ------p Value------
+
+                              Shapiro-Wilk          W     0.789653    Pr < W       <.0001
+                              Kolmogorov-Smirnov    D     0.200726    Pr > D      <0.0100
+                              Cramer-von Mises      W-Sq  0.895834    Pr > W-Sq   <0.0050
+                              Anderson-Darling      A-Sq  4.804352    Pr > A-Sq   <0.0050
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                Level          Quantile
+
+                                                100% Max       2707.980
+                                                99%            2707.980
+                                                95%            1457.500
+                                                90%            1388.145
+                                                75% Q3          645.852
+                                                50% Median      374.900
+                                                25% Q1          232.800
+                                                10%             118.080
+                                                5%               97.500
+                                                1%               63.345
+                                                0% Min           63.345
+
+
+                                                  Extreme Observations
+ 
+                                       ------Lowest-----        -----Highest-----
+ 
+                                          Value      Obs           Value      Obs
+
+                                         63.345        2         1452.11       71
+                                         64.480        3         1457.50       67
+                                         96.105        5         1517.51       60
+                                         97.500       25         1693.12       55
+                                        100.320        4         2707.98       56
+
+
+
+
+      Fitted Normal Distribution for m2
+
+      Parameters for Normal Distribution
+
+Parameter   Symbol    Estimate
+---------   ------    --------
+Mean        Mu        543.1531
+Std Dev     Sigma     484.9559
+
+      Goodness-of-Fit Tests for Normal Distribution
+
+Test                         Statistic   p Value             
+------------------  ----    ----------   -----------   ------
+Kolmogorov-Smirnov  D       0.20072609   Pr > D        <0.010
+Cramer-von Mises    W-Sq    0.89583448   Pr > W-Sq     <0.005
+Anderson-Darling    A-Sq    4.80435219   Pr > A-Sq     <0.005
+
+      Quantiles for Normal Distribution
+
+            ------Quantile------  
+ Percent     Observed    Estimated
+     1.0     63.34500   -585.02303
+     5.0     97.50000   -254.52837
+    10.0    118.08000    -78.34288
+    25.0    232.80000    216.05533
+    50.0    374.90000    543.15312
+    75.0    645.85250    870.25092
+    90.0   1388.14500   1164.64913
+    95.0   1457.50000   1340.83462
+    99.0   2707.98000   1671.32928
+
+                                                   The Jenner System              11:08 Tuesday, December 15, 2026    21
+
+                                                  The Mixed Procedure
+                                                   Model Information               
+
+                                     Data Set                        WORK.BCHC_RACE
+                                     Dependent Variable                        logm
+                                     Covariance Structure       Variance Components
+                                     Estimation Method                       Type 3
+                                     Residual Variance Method               Profile
+                                     Fixed Effects SE Method            Model-Based
+                                     Degrees of Freedom Method          Containment
+
+                                                Class Level Information                
+
+                                Class       Levels  Values                             
+                                --------  --------  -----------------------------------
+                                Place            3  Chicago, Il Phoenix, AZ Seattle, WA
+                                race             4  Asian/PI Black Hispanic White      
+
+                                                      Dimensions           
+
+                                            Covariance Parameters         3
+                                            Columns in X                  5
+                                            Columns in Z                 15
+                                            Subjects                      1
+                                            Max Obs per Subject          72
+
+                                                Number of Observations          
+
+                                       Number of Observations Read            72
+                                       Number of Observations Used            72
+                                       Number of Observations Not Used         0
+
+                                               Convergence criteria met.
+
+
+                                                           Type 3 Analysis of Variance                                                            
+
+Source            DF  Sum of Squares  Mean Square  Expected Mean Square                               Error Term      Error DF   F Value    Pr > F
+----------  --------  --------------  -----------  -------------------------------------------------  --------------  --------  --------  --------
+race               3        7.616972     2.538991  Var(Residual) + 6 Var(race*Place) + Q(race)        MS(race*Place)         6     74.24    <.0001
+Place              2        1.887859     0.943929  Var(Residual) + 24 Var(Place) + 6 Var(race*Place)  MS(race*Place)         6     27.60    0.0009
+race*Place         6        0.205207     0.034201  Var(Residual) + 6 Var(race*Place)                  MS(Residual)          60      0.81    0.5646
+Residual          60        2.526611     0.042110  Var(Residual)                                                                                  
+
+                                             Covariance Parameter Estimates          
+
+                                   Cov Parm    Estimate     Alpha     Lower     Upper
+                                   ----------  --------  --------  --------  --------
+                                   Place        0.03791    0.0500  0.009828    2.1107
+                                   Place*race  -0.00132    0.0500         .         .
+                                   Residual     0.04211    0.0500   0.03060   0.06162
+
+                                                     Fit Statistics          
+
+                                           -2 Res Log Likelihood         -5.8
+                                           AIC (Smaller is Better)        0.2
+                                           AICC (Smaller is Better)       0.6
+                                           BIC (Smaller is Better)       -2.5
+
+                                              Solution for Fixed Effects                         
+
+                      Effect     race      Estimate  Standard Error        DF   t Value  Pr > |t|
+                      ---------  --------  --------  --------------  --------  --------  --------
+                      Intercept              3.4384          0.1224         2     28.10    0.0013
+                      race       Asian/PI   -0.5883         0.06840         6     -8.60    0.0001
+                      race       Black       0.3137         0.06840         6      4.59    0.0037
+                      race       Hispanic   -0.1623         0.06840         6     -2.37    0.0554
+                      race       White            0               .         .         .         .
+
+                                             Type 3 Tests of Fixed Effects          
+
+                                    Effect      Num DF    Den DF   F Value    Pr > F
+                                    --------  --------  --------  --------  --------
+                                    race             3         6     60.29    <.0001
+                                                   The Jenner System              11:08 Tuesday, December 15, 2026    22
+
+                                                The UNIVARIATE Procedure
+                                                    Variable:  Resid
+
+                                                        Moments
+
+                            N                          72    Sum Weights                 72
+                            Mean                -1.11E-15    Sum Observations    -7.994E-14
+                            Std Deviation      0.19628643    Variance            0.03852836
+                            Skewness           0.24803338    Kurtosis            -0.1866586
+                            Uncorrected SS     2.73551381    Corrected SS        2.73551381
+                            Coeff Variation    -1.7680E16    Std Error Mean      0.02313258
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     -0.00000     Std Deviation            0.19629
+                                 Median   -0.00688     Variance                 0.03853
+                                 Mode     -0.19081     Range                    0.95386
+                                                       Interquartile Range      0.27038
+
+                         Note: The mode displayed is the smallest of 3 modes with a count of 2.
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t   -48E-15    Pr > |t|    1.0000
+                                    Sign           M        -2    Pr >= |M|   0.7239
+                                    Signed Rank    S       -36    Pr >= |S|   0.8415
+
+
+                                                  Tests for Normality
+ 
+                              Test                  --Statistic---    ------p Value------
+
+                              Shapiro-Wilk          W     0.989736    Pr < W       0.8290
+                              Kolmogorov-Smirnov    D     0.070469    Pr > D      >0.1500
+                              Cramer-von Mises      W-Sq  0.033913    Pr > W-Sq   >0.2500
+                              Anderson-Darling      A-Sq  0.224566    Pr > A-Sq   >0.2500
+
+
+                                                Quantiles (Definition 5)
+ 
+                                               Level             Quantile
+
+                                               100% Max        0.53505290
+                                               99%             0.53505290
+                                               95%             0.33751799
+                                               90%             0.28605567
+                                               75% Q3          0.12250700
+                                               50% Median     -0.00687898
+                                               25% Q1         -0.14787402
+                                               10%            -0.25858582
+                                               5%             -0.31404010
+                                               1%             -0.41880809
+                                               0% Min         -0.41880809
+
+
+                                                  Extreme Observations
+ 
+                                     -------Lowest------        ------Highest-----
+ 
+                                          Value      Obs            Value      Obs
+
+                                      -0.418808       68         0.335283       56
+                                      -0.366684       50         0.337518       71
+                                      -0.318783       33         0.339372       67
+                                      -0.314040       51         0.369709       10
+                                      -0.278987       11         0.535053       13
+
+                                                   The Jenner System              11:08 Tuesday, December 15, 2026    23
+
+                                                   The GLM Procedure
+                                                Class Level Information             
+
+                                   Class       Levels  Values                       
+                                   --------  --------  -----------------------------
+                                   race             4  Asian/PI Black Hispanic White
+
+                                         Number of Observations Read        72
+                                         Number of Observations Used        72
+
+                                                   The Jenner System              11:08 Tuesday, December 15, 2026    24
+
+                                                   The GLM Procedure
+                                               Dependent Variable: Resid                       
+
+                                                        Sum of                                 
+                         Source                 DF     Squares  Mean Square   F Value    Pr > F
+                         ---------------  --------  ----------  -----------  --------  --------
+                         Model                   3  0.00000000   0.00000000      0.00    1.0000
+                         Error                  68  2.73551381   0.04022814                    
+                         Corrected Total        71  2.73551381                                 
+
+                                       R-Square  Coeff Var  Root MSE  Resid Mean
+                                       --------  ---------  --------  ----------
+                                       0.000000   -1.81E16  0.200570    -1.1E-15
+
+                            Source          DF   Type I SS  Mean Square   F Value    Pr > F
+                            --------  --------  ----------  -----------  --------  --------
+                            race             3  0.00000000   0.00000000      0.00    1.0000
+
+                            Source          DF  Type III SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            race             3   0.00000000   0.00000000      0.00    1.0000
+
+                                                 Means for Effect: race        
+
+                                         Level         Mean   Std Dev         N
+                                         --------  --------  --------  --------
+                                         Asian/PI  -0.00000   0.20721        18
+                                         Black     -0.00000   0.21361        18
+                                         Hispanic  -0.00000   0.18131        18
+                                         White     -0.00000   0.19869        18
+
+                                      Bartlett's Test for Homogeneity of Variance
+
+                                      Statistic    Pr > F
+                                      ---------  --------
+                                         0.4928    0.9205
+
+                                                   The Jenner System              11:08 Tuesday, December 15, 2026    25
+
+                                                The UNIVARIATE Procedure
+                                                    Variable:  logm
+
+                                                        Moments
+
+                            N                          72    Sum Weights                 72
+                            Mean               3.32922428    Sum Observations    239.704148
+                            Std Deviation      0.41514719    Variance            0.17234719
+                            Skewness           0.01182128    Kurtosis            -0.3316124
+                            Uncorrected SS      810.26552    Corrected SS        12.2366502
+                            Coeff Variation    12.4697873    Std Error Mean      0.04892556
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     3.329224     Std Deviation            0.41515
+                                 Median   3.310516     Variance                 0.17235
+                                 Mode     3.030134     Range                    1.87384
+                                                       Interquartile Range      0.50936
+
+                         Note: The mode displayed is the smallest of 8 modes with a count of 2.
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  68.04672    Pr > |t|    <.0001
+                                    Sign           M        36    Pr >= |M|   <.0001
+                                    Signed Rank    S      1314    Pr >= |S|   <.0001
+
+
+                                               Quantiles (Definition 5)                         
+
+                                             95% Confidence Limits        Order Statistics
+                                               Distribution Free
+                       Level       Quantile                         LCL Rank  UCL Rank  Coverage
+
+                       100% Max     4.29865                                                     
+                       99%          4.29865     4.00915    4.29865        70        72     47.92
+                       95%          3.98898     3.88773    4.29865        64        72     96.55
+                       90%          3.96462     3.74242    4.00915        60        70     95.40
+                       75% Q3       3.58201     3.44042    3.86493        47        62     96.00
+                       50% Median   3.31052     3.23080    3.42100        28        45     95.56
+                       25% Q1       3.07265     2.86790    3.21888        11        26     96.00
+                       10%          2.73437     2.63189    2.93916         3        13     95.40
+                       5%           2.63906     2.42480    2.74727         1         9     96.55
+                       1%           2.42480     2.42480    2.63189         1         3     47.92
+                       0% Min       2.42480                                                     
+
+
+                                                  Extreme Observations
+ 
+                                       ------Lowest-----        -----Highest-----
+ 
+                                          Value      Obs           Value      Obs
+
+                                        2.42480        2         3.98713       71
+                                        2.43361        3         3.98898       67
+                                        2.63189        5         4.00915       60
+                                        2.63906       25         4.06389       55
+                                        2.65324        4         4.29865       56
+
+                                                   The Jenner System              11:08 Tuesday, December 15, 2026    26
+
+                                                   id_
+ Obs   Place         race       Year   Mortality   new      logm     p75       p25       iqr      lowert    uppert   t
+
+   1   Chicago, Il   Asian/PI   2013      11.3       2   2.42480   3.45947   2.67415   0.78532   1.49617   4.63745   0
+   2   Chicago, Il   Asian/PI   2014      11.4       3   2.43361   3.45947   2.67415   0.78532   1.49617   4.63745   0
+   3   Chicago, Il   Asian/PI   2015      13.9       5   2.63189   3.45947   2.67415   0.78532   1.49617   4.63745   0
+   4   Phoenix, AZ   Asian/PI   2013      14.0      25   2.63906   3.45947   2.67415   0.78532   1.49617   4.63745   0
+   5   Chicago, Il   Asian/PI   2014      14.2       4   2.65324   3.45947   2.67415   0.78532   1.49617   4.63745   0
+   6   Seattle, WA   Asian/PI   2013      14.8      50   2.69463   3.45947   2.67415   0.78532   1.49617   4.63745   0
+   7   Phoenix, AZ   Asian/PI   2015      15.3      29   2.72785   3.45947   2.67415   0.78532   1.49617   4.63745   0
+   8   Chicago, Il   Asian/PI   2013      15.4       1   2.73437   3.45947   2.67415   0.78532   1.49617   4.63745   0
+   9   Seattle, WA   Asian/PI   2014      15.6      51   2.74727   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  10   Chicago, Il   Hispanic   2014      17.5      16   2.86220   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  11   Chicago, Il   Asian/PI   2015      17.6       6   2.86790   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  12   Chicago, Il   Hispanic   2013      18.2      14   2.90142   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  13   Phoenix, AZ   Asian/PI   2014      18.9      28   2.93916   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  14   Phoenix, AZ   Asian/PI   2014      20.0      27   2.99573   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  15   Phoenix, AZ   Asian/PI   2015      20.1      30   3.00072   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  16   Phoenix, AZ   Asian/PI   2013      20.7      26   3.03013   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  17   Seattle, WA   Asian/PI   2013      20.7      49   3.03013   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  18   Phoenix, AZ   Hispanic   2013      21.4      37   3.06339   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  19   Chicago, Il   Hispanic   2014      21.8      15   3.08191   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  20   Chicago, Il   White      2014      22.7      21   3.12236   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  21   Phoenix, AZ   Hispanic   2015      23.3      41   3.14845   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  22   Seattle, WA   Asian/PI   2014      23.4      52   3.15274   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  23   Chicago, Il   White      2015      24.0      24   3.17805   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  24   Chicago, Il   Hispanic   2015      24.2      18   3.18635   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  25   Phoenix, AZ   Hispanic   2013      24.2      38   3.18635   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  26   Chicago, Il   White      2014      25.0      22   3.21888   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  27   Phoenix, AZ   Hispanic   2014      25.0      40   3.21888   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  28   Chicago, Il   Hispanic   2015      25.3      17   3.23080   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  29   Seattle, WA   White      2013      25.3      68   3.23080   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  30   Chicago, Il   White      2013      25.4      20   3.23475   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  31   Seattle, WA   Asian/PI   2015      25.5      54   3.23868   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  32   Seattle, WA   Hispanic   2013      25.6      61   3.24259   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  33   Phoenix, AZ   White      2015      26.7      48   3.28466   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  34   Phoenix, AZ   White      2013      27.0      44   3.29584   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  35   Phoenix, AZ   White      2014      27.0      45   3.29584   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  36   Chicago, Il   White      2015      27.2      23   3.30322   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  37   Chicago, Il   Black      2015      27.6      11   3.31782   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  38   Phoenix, AZ   White      2014      28.1      46   3.33577   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  39   Phoenix, AZ   Hispanic   2014      28.3      39   3.34286   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  40   Phoenix, AZ   Hispanic   2015      28.3      42   3.34286   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  41   Seattle, WA   Asian/PI   2015      28.8      53   3.36038   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  42   Chicago, Il   Black      2013      28.9       8   3.36384   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  43   Phoenix, AZ   Black      2014      29.3      33   3.37759   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  44   Seattle, WA   Hispanic   2013      29.9      62   3.39786   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  45   Chicago, Il   White      2013      30.6      19   3.42100   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  46   Phoenix, AZ   White      2013      30.6      43   3.42100   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  47   Seattle, WA   White      2014      31.2      69   3.44042   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  48   Chicago, Il   Black      2014      31.7       9   3.45632   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  49   Seattle, WA   Hispanic   2014      32.3      63   3.47507   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  50   Phoenix, AZ   Black      2013      33.3      31   3.50556   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  51   Phoenix, AZ   Black      2015      33.3      36   3.50556   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  52   Seattle, WA   Hispanic   2014      34.2      64   3.53223   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  53   Seattle, WA   Hispanic   2015      34.3      65   3.53515   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  54   Seattle, WA   Hispanic   2015      35.4      66   3.56671   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  55   Seattle, WA   White      2015      36.5      72   3.59731   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  56   Chicago, Il   Hispanic   2013      38.7      13   3.65584   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  57   Phoenix, AZ   White      2015      39.2      47   3.66868   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  58   Phoenix, AZ   Black      2014      40.3      34   3.69635   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  59   Phoenix, AZ   Black      2013      41.9      32   3.73529   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  60   Phoenix, AZ   Black      2015      42.2      35   3.74242   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  61   Seattle, WA   Black      2015      44.6      59   3.79773   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  62   Chicago, Il   Black      2013      47.7       7   3.86493   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  63   Seattle, WA   White      2014      47.8      70   3.86703   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  64   Chicago, Il   Black      2015      48.8      12   3.88773   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  65   Seattle, WA   Black      2014      52.7      57   3.96462   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  66   Chicago, Il   Black      2014      52.8      10   3.96651   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  67   Seattle, WA   Black      2014      53.8      58   3.98527   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  68   Seattle, WA   White      2015      53.9      71   3.98713   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  69   Seattle, WA   White      2013      54.0      67   3.98898   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  70   Seattle, WA   Black      2015      55.1      60   4.00915   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  71   Seattle, WA   Black      2013      58.2      55   4.06389   3.45947   2.67415   0.78532   1.49617   4.63745   0
+  72   Seattle, WA   Black      2013      73.6      56   4.29865   3.45947   2.67415   0.78532   1.49617   4.63745   0
+
+                                                   The Jenner System              11:08 Tuesday, December 15, 2026    27
+
+                                                  The Mixed Procedure
+                                                   Model Information               
+
+                                     Data Set                        WORK.BCHC_RACE
+                                     Dependent Variable                        logm
+                                     Covariance Structure       Variance Components
+                                     Estimation Method                       Type 3
+                                     Residual Variance Method               Profile
+                                     Fixed Effects SE Method            Model-Based
+                                     Degrees of Freedom Method          Containment
+
+                                                Class Level Information                
+
+                                Class       Levels  Values                             
+                                --------  --------  -----------------------------------
+                                race             4  Asian/PI Black Hispanic White      
+                                Place            3  Chicago, Il Phoenix, AZ Seattle, WA
+                                Year             3  2013 2014 2015                     
+
+                                                      Dimensions           
+
+                                            Covariance Parameters         3
+                                            Columns in X                  5
+                                            Columns in Z                  6
+                                            Subjects                      1
+                                            Max Obs per Subject          72
+
+                                                Number of Observations          
+
+                                       Number of Observations Read            72
+                                       Number of Observations Used            72
+                                       Number of Observations Not Used         0
+
+                                               Convergence criteria met.
+
+
+                                               Type 3 Analysis of Variance                                                
+
+Source          DF  Sum of Squares  Mean Square  Expected Mean Square           Error Term    Error DF   F Value    Pr > F
+--------  --------  --------------  -----------  -----------------------------  ------------  --------  --------  --------
+race             3        7.616972     2.538991  Var(Residual) + Q(race)        MS(Residual)        64     61.60    <.0001
+Place            2        1.887859     0.943929  Var(Residual) + 24 Var(Place)  MS(Residual)        64     22.90    <.0001
+Year             2        0.093833     0.046916  Var(Residual) + 24 Var(Year)   MS(Residual)        64      1.14    0.3268
+Residual        64        2.637986     0.041219  Var(Residual)                                                            
+
+                                                          Covariance Parameter Estimates                                                           
+
+Cov Parm  Estimate     Alpha     Lower                                                                                                        Upper
+--------  --------  --------  --------  -----------------------------------------------------------------------------------------------------------
+Place      0.03761    0.0500  0.009810                                                                                                       1.9974
+Year      0.000237    0.0500  0.000031  10432667095956083611849773176678246847062431003796736881061872848845363042188229204753476917655969791475712
+Residual   0.04122    0.0500   0.02998                                                                                                      0.06026
+
+                                                     Fit Statistics          
+
+                                           -2 Res Log Likelihood         -5.8
+                                           AIC (Smaller is Better)        0.2
+                                           AICC (Smaller is Better)       0.6
+                                           BIC (Smaller is Better)       -2.5
+
+                                              Solution for Fixed Effects                         
+
+                      Effect     race      Estimate  Standard Error        DF   t Value  Pr > |t|
+                      ---------  --------  --------  --------------  --------  --------  --------
+                      Intercept              3.4384          0.1221         2     28.16    0.0013
+                      race       Asian/PI   -0.5883         0.06767        64     -8.69    <.0001
+                      race       Black       0.3137         0.06767        64      4.64    <.0001
+                      race       Hispanic   -0.1623         0.06767        64     -2.40    0.0194
+                      race       White            0               .         .         .         .
+
+                                             Type 3 Tests of Fixed Effects          
+
+                                    Effect      Num DF    Den DF   F Value    Pr > F
+                                    --------  --------  --------  --------  --------
+                                    race             3        64     61.60    <.0001
+                                                   The Jenner System              11:08 Tuesday, December 15, 2026    28
+
+                                                  The Mixed Procedure
+                                                   Model Information               
+
+                                     Data Set                        WORK.BCHC_RACE
+                                     Dependent Variable                        logm
+                                     Covariance Structure       Variance Components
+                                     Estimation Method                       Type 3
+                                     Residual Variance Method               Profile
+                                     Fixed Effects SE Method            Model-Based
+                                     Degrees of Freedom Method          Containment
+
+                                                Class Level Information                
+
+                                Class       Levels  Values                             
+                                --------  --------  -----------------------------------
+                                race             4  Asian/PI Black Hispanic White      
+                                Place            3  Chicago, Il Phoenix, AZ Seattle, WA
+
+                                                      Dimensions           
+
+                                            Covariance Parameters         2
+                                            Columns in X                  5
+                                            Columns in Z                  3
+                                            Subjects                      1
+                                            Max Obs per Subject          72
+
+                                                Number of Observations          
+
+                                       Number of Observations Read            72
+                                       Number of Observations Used            72
+                                       Number of Observations Not Used         0
+
+                                               Convergence criteria met.
+
+
+                                               Type 3 Analysis of Variance                                                
+
+Source          DF  Sum of Squares  Mean Square  Expected Mean Square           Error Term    Error DF   F Value    Pr > F
+--------  --------  --------------  -----------  -----------------------------  ------------  --------  --------  --------
+race             3        7.616972     2.538991  Var(Residual) + Q(race)        MS(Residual)        66     61.34    <.0001
+Place            2        1.887859     0.943929  Var(Residual) + 24 Var(Place)  MS(Residual)        66     22.81    <.0001
+Residual        66        2.731819     0.041391  Var(Residual)                                                            
+
+                                             Covariance Parameter Estimates         
+
+                                    Cov Parm  Estimate     Alpha     Lower     Upper
+                                    --------  --------  --------  --------  --------
+                                    Place      0.03761    0.0500  0.009806    1.9996
+                                    Residual   0.04139    0.0500   0.03024   0.06013
+
+                                                     Fit Statistics          
+
+                                           -2 Res Log Likelihood         -5.8
+                                           AIC (Smaller is Better)       -1.8
+                                           AICC (Smaller is Better)      -1.6
+                                           BIC (Smaller is Better)       -3.6
+
+                                              Solution for Fixed Effects                         
+
+                      Effect     race      Estimate  Standard Error        DF   t Value  Pr > |t|
+                      ---------  --------  --------  --------------  --------  --------  --------
+                      Intercept              3.4384          0.1218         2     28.23    0.0013
+                      race       Asian/PI   -0.5883         0.06782        66     -8.67    <.0001
+                      race       Black       0.3137         0.06782        66      4.63    <.0001
+                      race       Hispanic   -0.1623         0.06782        66     -2.39    0.0196
+                      race       White            0               .         .         .         .
+
+                                             Type 3 Tests of Fixed Effects          
+
+                                    Effect      Num DF    Den DF   F Value    Pr > F
+                                    --------  --------  --------  --------  --------
+                                    race             3        66     61.34    <.0001
+                                                   The Jenner System              11:08 Tuesday, December 15, 2026    29
+
+                                                The UNIVARIATE Procedure
+                                                    Variable:  Resid
+
+                                                        Moments
+
+                            N                          72    Sum Weights                 72
+                            Mean               9.6219E-16    Sum Observations    6.9278E-14
+                            Std Deviation       0.1962841    Variance            0.03852745
+                            Skewness           0.24797394    Kurtosis            -0.1860439
+                            Uncorrected SS     2.73544879    Corrected SS        2.73544879
+                            Coeff Variation    2.03997E16    Std Error Mean       0.0231323
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean      0.00000     Std Deviation            0.19628
+                                 Median   -0.00691     Variance                 0.03853
+                                 Mode     -0.19079     Range                    0.95401
+                                                       Interquartile Range      0.27036
+
+                         Note: The mode displayed is the smallest of 3 modes with a count of 2.
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  4.16E-14    Pr > |t|    1.0000
+                                    Sign           M        -1    Pr >= |M|   0.9063
+                                    Signed Rank    S       -35    Pr >= |S|   0.8459
+
+
+                                                  Tests for Normality
+ 
+                              Test                  --Statistic---    ------p Value------
+
+                              Shapiro-Wilk          W     0.989739    Pr < W       0.8292
+                              Kolmogorov-Smirnov    D     0.070638    Pr > D      >0.1500
+                              Cramer-von Mises      W-Sq  0.033963    Pr > W-Sq   >0.2500
+                              Anderson-Darling      A-Sq  0.224753    Pr > A-Sq   >0.2500
+
+
+                                                Quantiles (Definition 5)
+ 
+                                               Level             Quantile
+
+                                               100% Max        0.53511647
+                                               99%             0.53511647
+                                               95%             0.33743159
+                                               90%             0.28607850
+                                               75% Q3          0.12252983
+                                               50% Median     -0.00691076
+                                               25% Q1         -0.14783082
+                                               10%            -0.25852225
+                                               5%             -0.31412650
+                                               1%             -0.41889449
+                                               0% Min         -0.41889449
+
+
+                                                  Extreme Observations
+ 
+                                     -------Lowest------        ------Highest-----
+ 
+                                          Value      Obs            Value      Obs
+
+                                      -0.418894       68         0.335197       56
+                                      -0.366770       50         0.337432       71
+                                      -0.318760       33         0.339285       67
+                                      -0.314127       51         0.369772       10
+                                      -0.278923       11         0.535116       13
+
+                                                   The Jenner System              11:08 Tuesday, December 15, 2026    30
+
+                                                   The GLM Procedure
+                                                Class Level Information             
+
+                                   Class       Levels  Values                       
+                                   --------  --------  -----------------------------
+                                   race             4  Asian/PI Black Hispanic White
+
+                                         Number of Observations Read        72
+                                         Number of Observations Used        72
+
+                                                   The Jenner System              11:08 Tuesday, December 15, 2026    31
+
+                                                   The GLM Procedure
+                                               Dependent Variable: Resid                       
+
+                                                        Sum of                                 
+                         Source                 DF     Squares  Mean Square   F Value    Pr > F
+                         ---------------  --------  ----------  -----------  --------  --------
+                         Model                   3  0.00000000   0.00000000      0.00    1.0000
+                         Error                  68  2.73544879   0.04022719                    
+                         Corrected Total        71  2.73544879                                 
+
+                                       R-Square  Coeff Var  Root MSE  Resid Mean
+                                       --------  ---------  --------  ----------
+                                       0.000000   2.084E16  0.200567    9.62E-16
+
+                            Source          DF   Type I SS  Mean Square   F Value    Pr > F
+                            --------  --------  ----------  -----------  --------  --------
+                            race             3  0.00000000   0.00000000      0.00    1.0000
+
+                            Source          DF  Type III SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            race             3   0.00000000   0.00000000      0.00    1.0000
+
+                                                 Means for Effect: race        
+
+                                         Level         Mean   Std Dev         N
+                                         --------  --------  --------  --------
+                                         Asian/PI   0.00000   0.20720        18
+                                         Black      0.00000   0.21360        18
+                                         Hispanic   0.00000   0.18132        18
+                                         White      0.00000   0.19868        18
+
+                                      Bartlett's Test for Homogeneity of Variance
+
+                                      Statistic    Pr > F
+                                      ---------  --------
+                                         0.4924    0.9206
+
+                                                   The Jenner System              11:08 Tuesday, December 15, 2026    32
+
+                                                  The Mixed Procedure
+                                                   Model Information               
+
+                                     Data Set                        WORK.BCHC_RACE
+                                     Dependent Variable                        logm
+                                     Covariance Structure       Variance Components
+                                     Estimation Method                       Type 3
+                                     Residual Variance Method               Profile
+                                     Fixed Effects SE Method            Model-Based
+                                     Degrees of Freedom Method          Containment
+
+                                                Class Level Information                
+
+                                Class       Levels  Values                             
+                                --------  --------  -----------------------------------
+                                race             4  Asian/PI Black Hispanic White      
+                                Place            3  Chicago, Il Phoenix, AZ Seattle, WA
+
+                                                      Dimensions           
+
+                                            Covariance Parameters         2
+                                            Columns in X                  5
+                                            Columns in Z                  3
+                                            Subjects                      1
+                                            Max Obs per Subject          72
+
+                                                Number of Observations          
+
+                                       Number of Observations Read            72
+                                       Number of Observations Used            72
+                                       Number of Observations Not Used         0
+
+                                               Convergence criteria met.
+
+
+                                               Type 3 Analysis of Variance                                                
+
+Source          DF  Sum of Squares  Mean Square  Expected Mean Square           Error Term    Error DF   F Value    Pr > F
+--------  --------  --------------  -----------  -----------------------------  ------------  --------  --------  --------
+race             3        7.616972     2.538991  Var(Residual) + Q(race)        MS(Residual)        66     61.34    <.0001
+Place            2        1.887859     0.943929  Var(Residual) + 24 Var(Place)  MS(Residual)        66     22.81    <.0001
+Residual        66        2.731819     0.041391  Var(Residual)                                                            
+
+                                             Covariance Parameter Estimates         
+
+                                    Cov Parm  Estimate     Alpha     Lower     Upper
+                                    --------  --------  --------  --------  --------
+                                    Place      0.03761    0.0500  0.009806    1.9996
+                                    Residual   0.04139    0.0500   0.03024   0.06013
+
+                                                     Fit Statistics          
+
+                                           -2 Res Log Likelihood         -5.8
+                                           AIC (Smaller is Better)       -1.8
+                                           AICC (Smaller is Better)      -1.6
+                                           BIC (Smaller is Better)       -3.6
+
+                                              Solution for Fixed Effects                         
+
+                      Effect     race      Estimate  Standard Error        DF   t Value  Pr > |t|
+                      ---------  --------  --------  --------------  --------  --------  --------
+                      Intercept              3.4384          0.1218         2     28.23    0.0013
+                      race       Asian/PI   -0.5883         0.06782        66     -8.67    <.0001
+                      race       Black       0.3137         0.06782        66      4.63    <.0001
+                      race       Hispanic   -0.1623         0.06782        66     -2.39    0.0196
+                      race       White            0               .         .         .         .
+
+                                             Type 3 Tests of Fixed Effects          
+
+                                    Effect      Num DF    Den DF   F Value    Pr > F
+                                    --------  --------  --------  --------  --------
+                                    race             3        66     61.34    <.0001
+                                                   The Jenner System              11:08 Tuesday, December 15, 2026    33
+
+                                                                   id_                 StdErr
+            Obs    Place          race        Year    Mortality    new       logm        Pred    DF    Alpha
+
+              1    Chicago, Il    Asian/PI    2013       15.4        1    2.73437    0.058300    66     0.05
+              2    Chicago, Il    Asian/PI    2013       11.3        2    2.42480    0.058300    66     0.05
+              3    Chicago, Il    Asian/PI    2014       11.4        3    2.43361    0.058300    66     0.05
+              4    Chicago, Il    Asian/PI    2014       14.2        4    2.65324    0.058300    66     0.05
+              5    Chicago, Il    Asian/PI    2015       13.9        5    2.63189    0.058300    66     0.05
+              6    Chicago, Il    Asian/PI    2015       17.6        6    2.86790    0.058300    66     0.05
+              7    Chicago, Il    Black       2013       47.7        7    3.86493    0.058300    66     0.05
+              8    Chicago, Il    Black       2013       28.9        8    3.36384    0.058300    66     0.05
+              9    Chicago, Il    Black       2014       31.7        9    3.45632    0.058300    66     0.05
+             10    Chicago, Il    Black       2014       52.8       10    3.96651    0.058300    66     0.05
+             11    Chicago, Il    Black       2015       27.6       11    3.31782    0.058300    66     0.05
+             12    Chicago, Il    Black       2015       48.8       12    3.88773    0.058300    66     0.05
+             13    Chicago, Il    Hispanic    2013       38.7       13    3.65584    0.058300    66     0.05
+             14    Chicago, Il    Hispanic    2013       18.2       14    2.90142    0.058300    66     0.05
+             15    Chicago, Il    Hispanic    2014       21.8       15    3.08191    0.058300    66     0.05
+             16    Chicago, Il    Hispanic    2014       17.5       16    2.86220    0.058300    66     0.05
+             17    Chicago, Il    Hispanic    2015       25.3       17    3.23080    0.058300    66     0.05
+             18    Chicago, Il    Hispanic    2015       24.2       18    3.18635    0.058300    66     0.05
+             19    Chicago, Il    White       2013       30.6       19    3.42100    0.058300    66     0.05
+             20    Chicago, Il    White       2013       25.4       20    3.23475    0.058300    66     0.05
+             21    Chicago, Il    White       2014       22.7       21    3.12236    0.058300    66     0.05
+             22    Chicago, Il    White       2014       25.0       22    3.21888    0.058300    66     0.05
+             23    Chicago, Il    White       2015       27.2       23    3.30322    0.058300    66     0.05
+             24    Chicago, Il    White       2015       24.0       24    3.17805    0.058300    66     0.05
+             25    Phoenix, AZ    Asian/PI    2013       14.0       25    2.63906    0.058300    66     0.05
+             26    Phoenix, AZ    Asian/PI    2013       20.7       26    3.03013    0.058300    66     0.05
+             27    Phoenix, AZ    Asian/PI    2014       20.0       27    2.99573    0.058300    66     0.05
+             28    Phoenix, AZ    Asian/PI    2014       18.9       28    2.93916    0.058300    66     0.05
+             29    Phoenix, AZ    Asian/PI    2015       15.3       29    2.72785    0.058300    66     0.05
+             30    Phoenix, AZ    Asian/PI    2015       20.1       30    3.00072    0.058300    66     0.05
+             31    Phoenix, AZ    Black       2013       33.3       31    3.50556    0.058300    66     0.05
+             32    Phoenix, AZ    Black       2013       41.9       32    3.73529    0.058300    66     0.05
+             33    Phoenix, AZ    Black       2014       29.3       33    3.37759    0.058300    66     0.05
+             34    Phoenix, AZ    Black       2014       40.3       34    3.69635    0.058300    66     0.05
+             35    Phoenix, AZ    Black       2015       42.2       35    3.74242    0.058300    66     0.05
+             36    Phoenix, AZ    Black       2015       33.3       36    3.50556    0.058300    66     0.05
+             37    Phoenix, AZ    Hispanic    2013       21.4       37    3.06339    0.058300    66     0.05
+             38    Phoenix, AZ    Hispanic    2013       24.2       38    3.18635    0.058300    66     0.05
+             39    Phoenix, AZ    Hispanic    2014       28.3       39    3.34286    0.058300    66     0.05
+             40    Phoenix, AZ    Hispanic    2014       25.0       40    3.21888    0.058300    66     0.05
+             41    Phoenix, AZ    Hispanic    2015       23.3       41    3.14845    0.058300    66     0.05
+             42    Phoenix, AZ    Hispanic    2015       28.3       42    3.34286    0.058300    66     0.05
+             43    Phoenix, AZ    White       2013       30.6       43    3.42100    0.058300    66     0.05
+             44    Phoenix, AZ    White       2013       27.0       44    3.29584    0.058300    66     0.05
+             45    Phoenix, AZ    White       2014       27.0       45    3.29584    0.058300    66     0.05
+             46    Phoenix, AZ    White       2014       28.1       46    3.33577    0.058300    66     0.05
+             47    Phoenix, AZ    White       2015       39.2       47    3.66868    0.058300    66     0.05
+             48    Phoenix, AZ    White       2015       26.7       48    3.28466    0.058300    66     0.05
+             49    Seattle, WA    Asian/PI    2013       20.7       49    3.03013    0.058300    66     0.05
+             50    Seattle, WA    Asian/PI    2013       14.8       50    2.69463    0.058300    66     0.05
+             51    Seattle, WA    Asian/PI    2014       15.6       51    2.74727    0.058300    66     0.05
+             52    Seattle, WA    Asian/PI    2014       23.4       52    3.15274    0.058300    66     0.05
+             53    Seattle, WA    Asian/PI    2015       28.8       53    3.36038    0.058300    66     0.05
+             54    Seattle, WA    Asian/PI    2015       25.5       54    3.23868    0.058300    66     0.05
+             55    Seattle, WA    Black       2013       58.2       55    4.06389    0.058300    66     0.05
+             56    Seattle, WA    Black       2013       73.6       56    4.29865    0.058300    66     0.05
+             57    Seattle, WA    Black       2014       52.7       57    3.96462    0.058300    66     0.05
+             58    Seattle, WA    Black       2014       53.8       58    3.98527    0.058300    66     0.05
+             59    Seattle, WA    Black       2015       44.6       59    3.79773    0.058300    66     0.05
+             60    Seattle, WA    Black       2015       55.1       60    4.00915    0.058300    66     0.05
+             61    Seattle, WA    Hispanic    2013       25.6       61    3.24259    0.058300    66     0.05
+             62    Seattle, WA    Hispanic    2013       29.9       62    3.39786    0.058300    66     0.05
+             63    Seattle, WA    Hispanic    2014       32.3       63    3.47507    0.058300    66     0.05
+             64    Seattle, WA    Hispanic    2014       34.2       64    3.53223    0.058300    66     0.05
+             65    Seattle, WA    Hispanic    2015       34.3       65    3.53515    0.058300    66     0.05
+             66    Seattle, WA    Hispanic    2015       35.4       66    3.56671    0.058300    66     0.05
+             67    Seattle, WA    White       2013       54.0       67    3.98898    0.058300    66     0.05
+             68    Seattle, WA    White       2013       25.3       68    3.23080    0.058300    66     0.05
+             69    Seattle, WA    White       2014       31.2       69    3.44042    0.058300    66     0.05
+             70    Seattle, WA    White       2014       47.8       70    3.86703    0.058300    66     0.05
+             71    Seattle, WA    White       2015       53.9       71    3.98713    0.058300    66     0.05
+             72    Seattle, WA    White       2015       36.5       72    3.59731    0.058300    66     0.05
+
+
+            Obs      Lower      Upper      residm      predm       Pred        Resid          eblup
+
+              1    2.57829    2.81109    -0.11576    2.85013    2.69469     0.039679568    -0.15544
+              2    2.57829    2.81109    -0.42532    2.85013    2.69469    -0.269885216    -0.15544
+              3    2.57829    2.81109    -0.41651    2.85013    2.69469    -0.261074586    -0.15544
+              4    2.57829    2.81109    -0.19689    2.85013    2.69469    -0.041445977    -0.15544
+              5    2.57829    2.81109    -0.21824    2.85013    2.69469    -0.062799101    -0.15544
+              6    2.57829    2.81109     0.01777    2.85013    2.69469    0.1732109606    -0.15544
+              7    3.48034    3.71314     0.11275    3.75218    3.59674    0.2681925214    -0.15544
+              8    3.48034    3.71314    -0.38834    3.75218    3.59674    -0.232897281    -0.15544
+              9    3.48034    3.71314    -0.29586    3.75218    3.59674    -0.140422196    -0.15544
+             10    3.48034    3.71314     0.21433    3.75218    3.59674    0.3697723142    -0.15544
+             11    3.48034    3.71314    -0.43436    3.75218    3.59674    -0.278923104    -0.15544
+             12    3.48034    3.71314     0.13555    3.75218    3.59674    0.2909914363    -0.15544
+             13    3.00432    3.23712     0.37968    3.27616    3.12072    0.5351164652    -0.15544
+             14    3.00432    3.23712    -0.37474    3.27616    3.12072    -0.219301541    -0.15544
+             15    3.00432    3.23712    -0.19425    3.27616    3.12072    -0.038813165    -0.15544
+             16    3.00432    3.23712    -0.41396    3.27616    3.12072    -0.258522254    -0.15544
+             17    3.00432    3.23712    -0.04536    3.27616    3.12072    0.1100812609    -0.15544
+             18    3.00432    3.23712    -0.08981    3.27616    3.12072    0.0656294984    -0.15544
+             19    3.16659    3.39939    -0.01743    3.43843    3.28299    0.1380105977    -0.15544
+             20    3.16659    3.39939    -0.20368    3.43843    3.28299    -0.048240237    -0.15544
+             21    3.16659    3.39939    -0.31606    3.43843    3.28299    -0.160624487    -0.15544
+             22    3.16659    3.39939    -0.21955    3.43843    3.28299    -0.064113586    -0.15544
+             23    3.16659    3.39939    -0.13521    3.43843    3.28299     0.020227562    -0.15544
+             24    3.16659    3.39939    -0.26038    3.43843    3.28299    -0.104935581    -0.15544
+             25    2.67790    2.91070    -0.21107    2.85013    2.79430    -0.155239448    -0.05583
+             26    2.67790    2.91070     0.18001    2.85013    2.79430    0.2358369231    -0.05583
+             27    2.67790    2.91070     0.14560    2.85013    2.79430    0.2014354964    -0.05583
+             28    2.67790    2.91070     0.08903    2.85013    2.79430    0.1448651449    -0.05583
+             29    2.67790    2.91070    -0.12227    2.85013    2.79430    -0.066443949    -0.05583
+             30    2.67790    2.91070     0.15059    2.85013    2.79430    0.2064230379    -0.05583
+             31    3.57995    3.81275    -0.24662    3.75218    3.69635    -0.190790315    -0.05583
+             32    3.57995    3.81275    -0.01689    3.75218    3.69635    0.0389381147    -0.05583
+             33    3.57995    3.81275    -0.37459    3.75218    3.69635    -0.318760196    -0.05583
+             34    3.57995    3.81275    -0.05583    3.75218    3.69635    3.7566945E-6    -0.05583
+             35    3.57995    3.81275    -0.00976    3.75218    3.69635    0.0460725088    -0.05583
+             36    3.57995    3.81275    -0.24662    3.75218    3.69635    -0.190790315    -0.05583
+             37    3.10393    3.33673    -0.21277    3.27616    3.22033    -0.156941049    -0.05583
+             38    3.10393    3.33673    -0.08981    3.27616    3.22033    -0.033979337    -0.05583
+             39    3.10393    3.33673     0.06670    3.27616    3.22033    0.1225298341    -0.05583
+             40    3.10393    3.33673    -0.05729    3.27616    3.22033    -0.001456146    -0.05583
+             41    3.10393    3.33673    -0.12771    3.27616    3.22033     -0.07187861    -0.05583
+             42    3.10393    3.33673     0.06670    3.27616    3.22033    0.1225298341    -0.05583
+             43    3.26620    3.49900    -0.01743    3.43843    3.38260     0.038401762    -0.05583
+             44    3.26620    3.49900    -0.14259    3.43843    3.38260    -0.086761381    -0.05583
+             45    3.26620    3.49900    -0.14259    3.43843    3.38260    -0.086761381    -0.05583
+             46    3.26620    3.49900    -0.10266    3.43843    3.38260    -0.046828671    -0.05583
+             47    3.26620    3.49900     0.23025    3.43843    3.38260    0.2860784998    -0.05583
+             48    3.26620    3.49900    -0.15377    3.43843    3.38260    -0.097934682    -0.05583
+             49    2.94500    3.17780     0.18001    2.85013    3.06140    -0.031263718     0.21127
+             50    2.94500    3.17780    -0.15550    2.85013    3.06140    -0.366770238     0.21127
+             51    2.94500    3.17780    -0.10286    2.85013    3.06140    -0.314126504     0.21127
+             52    2.94500    3.17780     0.30261    2.85013    3.06140    0.0913386037     0.21127
+             53    2.94500    3.17780     0.51025    2.85013    3.06140    0.2989779685     0.21127
+             54    2.94500    3.17780     0.38855    2.85013    3.06140    0.1772810335     0.21127
+             55    3.84705    4.07985     0.31171    3.75218    3.96345    0.1004370009     0.21127
+             56    3.84705    4.07985     0.54647    3.75218    3.96345    0.3351966719     0.21127
+             57    3.84705    4.07985     0.21244    3.75218    3.96345    0.0011671018     0.21127
+             58    3.84705    4.07985     0.23310    3.75218    3.96345    0.0218251134     0.21127
+             59    3.84705    4.07985     0.04556    3.75218    3.96345    -0.165714495     0.21127
+             60    3.84705    4.07985     0.25697    3.75218    3.96345    0.0457013624     0.21127
+             61    3.37103    3.60383    -0.03357    3.27616    3.48743    -0.244840261     0.21127
+             62    3.37103    3.60383     0.12170    3.27616    3.48743    -0.089574132     0.21127
+             63    3.37103    3.60383     0.19890    3.27616    3.48743    -0.012365382     0.21127
+             64    3.37103    3.60383     0.25606    3.27616    3.48743     0.044793032     0.21127
+             65    3.37103    3.60383     0.25898    3.27616    3.48743    0.0477127421     0.21127
+             66    3.37103    3.60383     0.29055    3.27616    3.48743    0.0792792081     0.21127
+             67    3.53330    3.76610     0.55056    3.43843    3.64970     0.339285158     0.21127
+             68    3.53330    3.76610    -0.20762    3.43843    3.64970    -0.418894493     0.21127
+             69    3.53330    3.76610     0.00199    3.43843    3.64970    -0.209280794     0.21127
+             70    3.53330    3.76610     0.42860    3.43843    3.64970     0.217326751     0.21127
+             71    3.53330    3.76610     0.54870    3.43843    3.64970    0.3374315894     0.21127
+             72    3.53330    3.76610     0.15888    3.43843    3.64970    -0.052386628     0.21127
+
+                                                   The Jenner System              11:08 Tuesday, December 15, 2026    34
+
+Median based (conditional) runs test
+
+        30        37  4.212657 0.0965811 -1.661659 -1.959964  1.959964        72
+
+(unconditional) runst test for serial randomness
+
+         1
+
+        45        47 3.5071356 0.5684973 -0.570266 -1.959964  1.959964        71
+
+                                                   The Jenner System              11:08 Tuesday, December 15, 2026    35
+
+Median based (conditional) runs test
+
+        34        37  4.212657 0.4763783  -0.71214 -1.959964  1.959964        72
+
+(unconditional) runst test for serial randomness
+
+         1
+
+        45        47 3.5071356 0.5684973 -0.570266 -1.959964  1.959964        71
+
+                                                   The Jenner System              11:08 Tuesday, December 15, 2026    36
+
+                                                  The Mixed Procedure
+                                                   Model Information               
+
+                                     Data Set                        WORK.BCHC_RACE
+                                     Dependent Variable                        logm
+                                     Covariance Structure       Variance Components
+                                     Estimation Method                       Type 3
+                                     Residual Variance Method               Profile
+                                     Fixed Effects SE Method            Model-Based
+                                     Degrees of Freedom Method          Containment
+
+                                                Class Level Information                
+
+                                Class       Levels  Values                             
+                                --------  --------  -----------------------------------
+                                race             4  Asian/PI Black Hispanic White      
+                                Place            3  Chicago, Il Phoenix, AZ Seattle, WA
+
+                                                      Dimensions           
+
+                                            Covariance Parameters         2
+                                            Columns in X                  5
+                                            Columns in Z                  3
+                                            Subjects                      1
+                                            Max Obs per Subject          72
+
+                                                Number of Observations          
+
+                                       Number of Observations Read            72
+                                       Number of Observations Used            72
+                                       Number of Observations Not Used         0
+
+                                               Convergence criteria met.
+
+
+                                               Type 3 Analysis of Variance                                                
+
+Source          DF  Sum of Squares  Mean Square  Expected Mean Square           Error Term    Error DF   F Value    Pr > F
+--------  --------  --------------  -----------  -----------------------------  ------------  --------  --------  --------
+race             3        7.616972     2.538991  Var(Residual) + Q(race)        MS(Residual)        66     61.34    <.0001
+Place            2        1.887859     0.943929  Var(Residual) + 24 Var(Place)  MS(Residual)        66     22.81    <.0001
+Residual        66        2.731819     0.041391  Var(Residual)                                                            
+
+                                             Covariance Parameter Estimates
+
+                                             Cov Parm  Estimate
+                                             --------  --------
+                                             Place      0.03761
+                                             Residual   0.04139
+
+                                                     Fit Statistics          
+
+                                           -2 Res Log Likelihood         -5.8
+                                           AIC (Smaller is Better)       -1.8
+                                           AICC (Smaller is Better)      -1.6
+                                           BIC (Smaller is Better)       -3.6
+
+                                              Solution for Fixed Effects                         
+
+                      Effect     race      Estimate  Standard Error        DF   t Value  Pr > |t|
+                      ---------  --------  --------  --------------  --------  --------  --------
+                      Intercept              3.4384          0.1218         2     28.23    0.0013
+                      race       Asian/PI   -0.5883         0.06782        66     -8.67    <.0001
+                      race       Black       0.3137         0.06782        66      4.63    <.0001
+                      race       Hispanic   -0.1623         0.06782        66     -2.39    0.0196
+                      race       White            0               .         .         .         .
+
+                                             Type 3 Tests of Fixed Effects          
+
+                                    Effect      Num DF    Den DF   F Value    Pr > F
+                                    --------  --------  --------  --------  --------
+                                    race             3        66     61.34    <.0001
+
+                                                  Least Squares Means                                      
+                                                      Effect=race                                          
+
+             race      Estimate  Standard Error        DF   t Value  Pr > |t|     Alpha     Lower     Upper
+             --------  --------  --------------  --------  --------  --------  --------  --------  --------
+             Asian/PI    2.8501          0.1218        66     23.40    <.0001      0.05    2.6069    3.0933
+             Black       3.7522          0.1218        66     30.81    <.0001      0.05    3.5090    3.9954
+             Hispanic    3.2762          0.1218        66     26.90    <.0001      0.05    3.0330    3.5193
+             White       3.4384          0.1218        66     28.23    <.0001      0.05    3.1953    3.6816
+
+                                                          Differences of Least Squares Means                                                          
+                                                                     Effect=race                                                                      
+
+race      _race     Estimate  Standard Error        DF   t Value  Pr > |t|  Adjustment       Adj P     Alpha     Lower     Upper  Adj Lower  Adj Upper
+--------  --------  --------  --------------  --------  --------  --------  ------------  --------  --------  --------  --------  ---------  ---------
+Asian/PI  Black      -0.9021         0.06782        66    -13.30    <.0001  Tukey-Kramer    <.0001      0.05   -1.0375   -0.7667    -1.0808    -0.7233
+Asian/PI  Hispanic   -0.4260         0.06782        66     -6.28    <.0001  Tukey-Kramer    <.0001      0.05   -0.5614   -0.2906    -0.6048    -0.2473
+Asian/PI  White      -0.5883         0.06782        66     -8.67    <.0001  Tukey-Kramer    <.0001      0.05   -0.7237   -0.4529    -0.7670    -0.4096
+Black     Hispanic    0.4760         0.06782        66      7.02    <.0001  Tukey-Kramer    <.0001      0.05    0.3406    0.6114     0.2973     0.6548
+Black     White       0.3137         0.06782        66      4.63    <.0001  Tukey-Kramer    0.0001      0.05    0.1784    0.4491     0.1350     0.4925
+Hispanic  White      -0.1623         0.06782        66     -2.39    0.0196  Tukey-Kramer    0.0884      0.05   -0.2977  -0.02687    -0.3410    0.01648
+                                                   The Jenner System              11:08 Tuesday, December 15, 2026    37
+
+  0.546297
+
+                                                   The Jenner System              11:08 Tuesday, December 15, 2026    38
+
+                                                   The GLM Procedure
+                                                Class Level Information                
+
+                                Class       Levels  Values                             
+                                --------  --------  -----------------------------------
+                                Place            3  Chicago, Il Phoenix, AZ Seattle, WA
+                                race             4  Asian/PI Black Hispanic White      
+
+                                         Number of Observations Read        72
+                                         Number of Observations Used        72
+
+                                                   The Jenner System              11:08 Tuesday, December 15, 2026    39
+
+                                                   The GLM Procedure
+                                               Dependent Variable: logm                        
+
+                                                        Sum of                                 
+                        Source                 DF      Squares  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                  11   9.71003887   0.88273081     20.96    <.0001
+                        Error                  60   2.52661129   0.04211019                    
+                        Corrected Total        71  12.23665016                                 
+
+                                        R-Square  Coeff Var  Root MSE  logm Mean
+                                        --------  ---------  --------  ---------
+                                        0.793521   6.163828  0.205208   3.329224
+
+                           Source            DF   Type I SS  Mean Square   F Value    Pr > F
+                           ----------  --------  ----------  -----------  --------  --------
+                           Place              2  1.88785889   0.94392944     22.42    <.0001
+                           race               3  7.61697249   2.53899083     60.29    <.0001
+                           Place*race         6  0.20520750   0.03420125      0.81    0.5646
+
+                           Source            DF  Type III SS  Mean Square   F Value    Pr > F
+                           ----------  --------  -----------  -----------  --------  --------
+                           Place              2   1.88785889   0.94392944     22.42    <.0001
+                           race               3   7.61697249   2.53899083     60.29    <.0001
+                           Place*race         6   0.20520750   0.03420125      0.81    0.5646
+
+                               Source      Type III Expected Mean Square                 
+                               ----------  ----------------------------------------------
+                               Place       Var(Error) + 6 Var(Place*race) + 24 Var(Place)
+                               race        Var(Error) + 6 Var(Place*race) + Q(race)      
+                               Place*race  Var(Error) + 6 Var(Place*race)                
+

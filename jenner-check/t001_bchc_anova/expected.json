@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-15T11:08:35.222393Z",
+  "_captured_run_id": "r_5e590cf1a07649eb83bdcb543e4b732a",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.BCHC_MOCK has 90 observations and 4 variables.",
+    "NOTE: The data set WORK.BCHC has 90 observations and 4 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
